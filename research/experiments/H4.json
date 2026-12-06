@@ -1,0 +1,335 @@
+{
+  "cells": [
+    {
+      "dataset": "oulad",
+      "week": 0,
+      "incumbent": "B1",
+      "cal_pr_incumbent": 0.6123932410754095,
+      "cal_pr_e2": 0.6216856688191571,
+      "cal_pr_rf": 0.587120574503316,
+      "keep_e2": false
+    },
+    {
+      "dataset": "oulad",
+      "week": 4,
+      "incumbent": "C1",
+      "cal_pr_incumbent": 0.7702019054666691,
+      "cal_pr_e2": 0.7818316423961162,
+      "cal_pr_rf": 0.7599968221877039,
+      "keep_e2": true
+    },
+    {
+      "dataset": "oulad",
+      "week": 8,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.8241699850040556,
+      "cal_pr_e2": 0.8266094945576364,
+      "cal_pr_rf": 0.8084346188266102,
+      "keep_e2": false
+    },
+    {
+      "dataset": "oulad",
+      "week": 12,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.8519612902997228,
+      "cal_pr_e2": 0.8550756023699007,
+      "cal_pr_rf": 0.8418173439946572,
+      "keep_e2": false
+    },
+    {
+      "dataset": "oulad",
+      "week": 16,
+      "incumbent": "C1",
+      "cal_pr_incumbent": 0.861248996666366,
+      "cal_pr_e2": 0.8737289455590334,
+      "cal_pr_rf": 0.8633223834698898,
+      "keep_e2": true
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 4,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.5658644712797686,
+      "cal_pr_e2": 0.5753003635778731,
+      "cal_pr_rf": 0.5421056061725096,
+      "keep_e2": false
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 8,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.6569401206163359,
+      "cal_pr_e2": 0.6618522072044399,
+      "cal_pr_rf": 0.6208278597898457,
+      "keep_e2": false
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 12,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.664094785032544,
+      "cal_pr_e2": 0.6706461077873738,
+      "cal_pr_rf": 0.6413504609136074,
+      "keep_e2": false
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 16,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.6712698667547329,
+      "cal_pr_e2": 0.6800445918433973,
+      "cal_pr_rf": 0.6510847418647775,
+      "keep_e2": false
+    },
+    {
+      "dataset": "sed",
+      "week": 0,
+      "incumbent": "B1",
+      "cal_pr_incumbent": 0.02971152615082022,
+      "cal_pr_e2": 0.029619373531181523,
+      "cal_pr_rf": 0.021596147961736544,
+      "keep_e2": false
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.05525117618942617,
+      "cal_pr_e2": 0.056059268442088014,
+      "cal_pr_rf": 0.03170949435565728,
+      "keep_e2": false
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.07999059800093755,
+      "cal_pr_e2": 0.07668644620030395,
+      "cal_pr_rf": 0.036732473628766686,
+      "keep_e2": false
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.18226407800980818,
+      "cal_pr_e2": 0.16418030796902408,
+      "cal_pr_rf": 0.08745743235552869,
+      "keep_e2": false
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "incumbent": "E1",
+      "cal_pr_incumbent": 0.2695479293503635,
+      "cal_pr_e2": 0.25143410428326,
+      "cal_pr_rf": 0.1280766742718104,
+      "keep_e2": false
+    }
+  ],
+  "decision": {
+    "cells_where_e2_kept": [
+      "oulad W4",
+      "oulad W16"
+    ],
+    "keep": true
+  },
+  "development_test": [
+    {
+      "dataset": "oulad",
+      "week": 0,
+      "kept": false,
+      "incumbent": "B1",
+      "pr_inc": 0.5756612681492997,
+      "pr_e2": 0.5893708030891649,
+      "roc_inc": 0.6252596849196633,
+      "roc_e2": 0.6272539815882738,
+      "pr_diff_ci": [
+        0.009302779499231861,
+        0.018291416359214108
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 4,
+      "kept": true,
+      "incumbent": "C1",
+      "pr_inc": 0.6776127269244604,
+      "pr_e2": 0.695931781324892,
+      "roc_inc": 0.7502487727402902,
+      "roc_e2": 0.7558931811525468,
+      "pr_diff_ci": [
+        0.015047162393227887,
+        0.021556707071150157
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 8,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.7423539001345881,
+      "pr_e2": 0.7442546087668949,
+      "roc_inc": 0.7965147374992856,
+      "roc_e2": 0.7980393784046392,
+      "pr_diff_ci": [
+        0.00011187578432737267,
+        0.0038640576952105824
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 12,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.7680046708776346,
+      "pr_e2": 0.7717862271707541,
+      "roc_inc": 0.8243396188942723,
+      "roc_e2": 0.8262426710436956,
+      "pr_diff_ci": [
+        0.001969193673411285,
+        0.00543390115745837
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 16,
+      "kept": true,
+      "incumbent": "C1",
+      "pr_inc": 0.7660680177279483,
+      "pr_e2": 0.785386748004946,
+      "roc_inc": 0.8471075520591244,
+      "roc_e2": 0.8481307692348323,
+      "pr_diff_ci": [
+        0.016609127666385295,
+        0.022278416142968837
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 4,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.633613946510378,
+      "pr_e2": 0.6405299727674347,
+      "roc_inc": 0.6814443524229802,
+      "roc_e2": 0.6859221580818882,
+      "pr_diff_ci": [
+        0.0016381053927744195,
+        0.013352010165761909
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 8,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.6587966265571614,
+      "pr_e2": 0.6670575097152369,
+      "roc_inc": 0.7020152700692632,
+      "roc_e2": 0.7037777558025027,
+      "pr_diff_ci": [
+        0.002666407678428309,
+        0.013883228013738839
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 12,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.7158520420154965,
+      "pr_e2": 0.7234010041088699,
+      "roc_inc": 0.7527493129292905,
+      "roc_e2": 0.7539411282380911,
+      "pr_diff_ci": [
+        -5.630524171842949e-05,
+        0.014342392989192283
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 16,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.7336573455930462,
+      "pr_e2": 0.7352641286967085,
+      "roc_inc": 0.752980053317511,
+      "roc_e2": 0.7499721875424913,
+      "pr_diff_ci": [
+        -0.002448448111227053,
+        0.00661682128264492
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 0,
+      "kept": false,
+      "incumbent": "B1",
+      "pr_inc": 0.032363954204375725,
+      "pr_e2": 0.03141124953943422,
+      "roc_inc": 0.7530987736874508,
+      "roc_e2": 0.7464131168016308,
+      "pr_diff_ci": [
+        -0.003988323979768144,
+        0.0018426353440623578
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.059738705541773664,
+      "pr_e2": 0.06378680844450946,
+      "roc_inc": 0.784757256099896,
+      "roc_e2": 0.780234657837295,
+      "pr_diff_ci": [
+        -0.0011533797353799175,
+        0.014707776320057797
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.10839333584919097,
+      "pr_e2": 0.11739660119672432,
+      "roc_inc": 0.8211987404005621,
+      "roc_e2": 0.8098938649023634,
+      "pr_diff_ci": [
+        -0.00515429454110694,
+        0.029056550436710363
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.16436415638448854,
+      "pr_e2": 0.163398228101717,
+      "roc_inc": 0.8287692982947098,
+      "roc_e2": 0.8339623475210104,
+      "pr_diff_ci": [
+        -0.020698843650063463,
+        0.019547003554995345
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "kept": false,
+      "incumbent": "E1",
+      "pr_inc": 0.2290335165193449,
+      "pr_e2": 0.22115281526175418,
+      "roc_inc": 0.8299143083544199,
+      "roc_e2": 0.8214220276723039,
+      "pr_diff_ci": [
+        -0.021717785079370586,
+        0.004736819862033864
+      ]
+    }
+  ]
+}

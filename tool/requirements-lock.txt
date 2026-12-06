@@ -1,0 +1,21 @@
+# Exact versions used for the runs reported in outputs/IMPLEMENTATION_NOTES.md
+# (Python 3.14.4, Windows 10). Install with: python -m pip install -r requirements-lock.txt
+numpy==2.4.1
+pandas==2.3.3
+scipy==1.17.0
+scikit-learn==1.8.0
+threadpoolctl==3.6.0
+joblib==1.5.3
+pyarrow==23.0.0
+fastapi==0.136.1
+starlette==1.0.0
+uvicorn==0.46.0
+pydantic==2.13.3
+python-multipart==0.0.26
+openpyxl==3.1.5
+lightgbm==4.7.0
+narwhals==2.15.0
+pytest==9.1.1
+httpx==0.28.1
+ruff==0.16.10
+mypy==2.4.0

@@ -1,0 +1,571 @@
+{
+  "run_dir": "C:\\Users\\Amirb\\Desktop\\University\\Research\\Student Prediction\\Model\\artifacts\\benchmarks\\oulad-replica-20261105T173202Z",
+  "fold_seed": 2026,
+  "seed_offset": 2026,
+  "rows": [
+    {
+      "key": "opus_cv",
+      "day": 14,
+      "design": "cv5",
+      "policy": "ours",
+      "rows": 28061,
+      "expected_rows": 28061,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 5
+      },
+      "brier_mean": 0.20548574653229137,
+      "cal_slope_mean": 0.9882034849828335,
+      "roc_auc": {
+        "mean": 0.737694239072902,
+        "sd": 0.007598947462187908,
+        "ci95": [
+          0.7282588995848615,
+          0.7471295785609425
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7293095054462155,
+        "max": 0.7478552036152682
+      },
+      "pr_auc": {
+        "mean": 0.6995416400686778,
+        "sd": 0.010346495997772272,
+        "ci95": [
+          0.6866947684806847,
+          0.7123885116566709
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.6893709414471594,
+        "max": 0.7123000696415707
+      },
+      "vs_with_demographics_target": {
+        "target": 0.747,
+        "verdict": "TIE"
+      }
+    },
+    {
+      "key": "opus_cv",
+      "day": 14,
+      "design": "cv5",
+      "policy": "with_protected",
+      "rows": 28061,
+      "expected_rows": 28061,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 5
+      },
+      "brier_mean": 0.20272446358980903,
+      "cal_slope_mean": 0.9877454969959508,
+      "roc_auc": {
+        "mean": 0.745426524669354,
+        "sd": 0.0051962309008591456,
+        "ci95": [
+          0.7389745518334033,
+          0.7518784975053047
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7382222225069248,
+        "max": 0.7522772996463503
+      },
+      "pr_auc": {
+        "mean": 0.7089067693851089,
+        "sd": 0.007546934763509237,
+        "ci95": [
+          0.699536012192467,
+          0.7182775265777508
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7001448406729684,
+        "max": 0.7197359322650034
+      },
+      "roc_target": {
+        "value": 0.747,
+        "kind": "cv-mean",
+        "note": "GB, grouped-CV mean (+/- 0.006), with demographics"
+      },
+      "roc_verdict": "TIE",
+      "pr_target": 0.713,
+      "pr_verdict": "TIE"
+    },
+    {
+      "key": "opus_cv",
+      "day": 28,
+      "design": "cv5",
+      "policy": "ours",
+      "rows": 27522,
+      "expected_rows": 27522,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 3,
+        "E2": 2
+      },
+      "brier_mean": 0.18452274502574076,
+      "cal_slope_mean": 1.0751974926052772,
+      "roc_auc": {
+        "mean": 0.7857651515594856,
+        "sd": 0.007741135235124822,
+        "ci95": [
+          0.7761532626328045,
+          0.7953770404861666
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7761206964394795,
+        "max": 0.7940023790497941
+      },
+      "pr_auc": {
+        "mean": 0.7638196808976885,
+        "sd": 0.00815569992223562,
+        "ci95": [
+          0.7536930419240953,
+          0.7739463198712817
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7527089517710511,
+        "max": 0.7708201235711356
+      },
+      "roc_target": {
+        "value": 0.778,
+        "kind": "test",
+        "note": "held-out test with demographics excluded (closest to our policy)"
+      },
+      "roc_verdict": "TIE",
+      "pr_target": 0.76,
+      "pr_verdict": "TIE",
+      "vs_with_demographics_target": {
+        "target": 0.792,
+        "verdict": "TIE"
+      }
+    },
+    {
+      "key": "opus_cv",
+      "day": 28,
+      "design": "cv5",
+      "policy": "with_protected",
+      "rows": 27522,
+      "expected_rows": 27522,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 3,
+        "E2": 2
+      },
+      "brier_mean": 0.18256186033282726,
+      "cal_slope_mean": 1.0752202151423949,
+      "roc_auc": {
+        "mean": 0.7906751623142156,
+        "sd": 0.007021044146121666,
+        "ci95": [
+          0.7819573845681771,
+          0.7993929400602542
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.781634505790189,
+        "max": 0.7982711586540212
+      },
+      "pr_auc": {
+        "mean": 0.7686579351623889,
+        "sd": 0.008075984336443536,
+        "ci95": [
+          0.7586302761617695,
+          0.7786855941630083
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7573051068917133,
+        "max": 0.7763306117358275
+      },
+      "roc_target": {
+        "value": 0.792,
+        "kind": "cv-mean",
+        "note": "grouped-CV mean (+/- 0.008); held-out test 0.790"
+      },
+      "roc_verdict": "TIE",
+      "pr_target": 0.772,
+      "pr_verdict": "TIE"
+    },
+    {
+      "key": "opus_cv",
+      "day": 42,
+      "design": "cv5",
+      "policy": "ours",
+      "rows": 27012,
+      "expected_rows": 27012,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 3,
+        "E2": 2
+      },
+      "brier_mean": 0.17479873135893337,
+      "cal_slope_mean": 1.044855161675586,
+      "roc_auc": {
+        "mean": 0.8048342940401636,
+        "sd": 0.011612285211591192,
+        "ci95": [
+          0.7904157375560569,
+          0.8192528505242703
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.789788247738294,
+        "max": 0.8184599933052541
+      },
+      "pr_auc": {
+        "mean": 0.7821440779370352,
+        "sd": 0.01118252759147186,
+        "ci95": [
+          0.7682591360177844,
+          0.796029019856286
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7692309122386645,
+        "max": 0.7947079270021457
+      },
+      "vs_with_demographics_target": {
+        "target": 0.812,
+        "verdict": "TIE"
+      }
+    },
+    {
+      "key": "opus_cv",
+      "day": 42,
+      "design": "cv5",
+      "policy": "with_protected",
+      "rows": 27012,
+      "expected_rows": 27012,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 4,
+        "E2": 1
+      },
+      "brier_mean": 0.17344686070843637,
+      "cal_slope_mean": 1.0367501425883587,
+      "roc_auc": {
+        "mean": 0.8083392191024201,
+        "sd": 0.009859072199011528,
+        "ci95": [
+          0.7960975640972159,
+          0.8205808741076244
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7939904757325735,
+        "max": 0.8191406444279652
+      },
+      "pr_auc": {
+        "mean": 0.7844814505848662,
+        "sd": 0.009536603415681098,
+        "ci95": [
+          0.7726401934584679,
+          0.7963227077112645
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.771456036202099,
+        "max": 0.7938405995445503
+      },
+      "roc_target": {
+        "value": 0.812,
+        "kind": "cv-mean",
+        "note": "grouped-CV mean (+/- 0.004), with demographics"
+      },
+      "roc_verdict": "TIE",
+      "pr_target": 0.791,
+      "pr_verdict": "TIE"
+    },
+    {
+      "key": "opus_cv",
+      "day": 56,
+      "design": "cv5",
+      "policy": "ours",
+      "rows": 26513,
+      "expected_rows": 26513,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 4,
+        "E2": 1
+      },
+      "brier_mean": 0.1608729665353618,
+      "cal_slope_mean": 1.0029539484483387,
+      "roc_auc": {
+        "mean": 0.8306635543899838,
+        "sd": 0.003901302526393476,
+        "ci95": [
+          0.8258194474968596,
+          0.835507661283108
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.8271378191634411,
+        "max": 0.8351574518440602
+      },
+      "pr_auc": {
+        "mean": 0.808508546915836,
+        "sd": 0.006980967013766788,
+        "ci95": [
+          0.7998405315021937,
+          0.8171765623294782
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7983061255024361,
+        "max": 0.815862060847183
+      },
+      "vs_with_demographics_target": {
+        "target": 0.835,
+        "verdict": "TIE"
+      }
+    },
+    {
+      "key": "opus_cv",
+      "day": 56,
+      "design": "cv5",
+      "policy": "with_protected",
+      "rows": 26513,
+      "expected_rows": 26513,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 3,
+        "E2": 2
+      },
+      "brier_mean": 0.16002659364467975,
+      "cal_slope_mean": 1.0077101929997077,
+      "roc_auc": {
+        "mean": 0.83266331278826,
+        "sd": 0.0035905957381634906,
+        "ci95": [
+          0.8282049993280786,
+          0.8371216262484414
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.8290777063457511,
+        "max": 0.8374995364558833
+      },
+      "pr_auc": {
+        "mean": 0.8108354296816899,
+        "sd": 0.00851359468158508,
+        "ci95": [
+          0.8002644056702667,
+          0.821406453693113
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7983905606737358,
+        "max": 0.8211662135479112
+      },
+      "roc_target": {
+        "value": 0.835,
+        "kind": "cv-mean",
+        "note": "grouped-CV mean (+/- 0.006), with demographics"
+      },
+      "roc_verdict": "TIE",
+      "pr_target": 0.816,
+      "pr_verdict": "TIE"
+    },
+    {
+      "key": "frontiers_pool",
+      "day": 28,
+      "design": "repeat10",
+      "policy": "ours",
+      "rows": 27553,
+      "expected_rows": 27553,
+      "n_splits": 10,
+      "feature_sets": {
+        "standard": 10
+      },
+      "selected_models": {
+        "E2": 6,
+        "E1": 4
+      },
+      "brier_mean": 0.1850260354613946,
+      "cal_slope_mean": 1.0379076861822214,
+      "roc_auc": {
+        "mean": 0.784431080737059,
+        "sd": 0.005559851833181524,
+        "ci95": [
+          0.780453802332019,
+          0.7884083591420991
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7740382306165146,
+        "max": 0.7923139988696701
+      },
+      "pr_auc": {
+        "mean": 0.7613506235956357,
+        "sd": 0.0062032401900502,
+        "ci95": [
+          0.7569130928862885,
+          0.7657881543049828
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7486824489652477,
+        "max": 0.7685640363200584
+      },
+      "roc_target": {
+        "value": 0.7504,
+        "kind": "test",
+        "note": "HistGB, behaviour only (no background features at all)"
+      },
+      "roc_verdict": "WIN",
+      "vs_with_demographics_target": {
+        "target": 0.7747,
+        "verdict": "WIN"
+      }
+    },
+    {
+      "key": "frontiers_pool",
+      "day": 28,
+      "design": "repeat10",
+      "policy": "with_protected",
+      "rows": 27553,
+      "expected_rows": 27553,
+      "n_splits": 10,
+      "feature_sets": {
+        "standard": 10
+      },
+      "selected_models": {
+        "E1": 6,
+        "E2": 4
+      },
+      "brier_mean": 0.1836519036910657,
+      "cal_slope_mean": 1.0243495122659845,
+      "roc_auc": {
+        "mean": 0.7879828983343863,
+        "sd": 0.006225273897045457,
+        "ci95": [
+          0.783529605660576,
+          0.7924361910081966
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7748931293228588,
+        "max": 0.7965809001188813
+      },
+      "pr_auc": {
+        "mean": 0.7646555037743459,
+        "sd": 0.007196344472247813,
+        "ci95": [
+          0.7595075490583796,
+          0.7698034584903122
+        ],
+        "ci_method": "t-interval of the mean over splits",
+        "min": 0.7483397896799893,
+        "max": 0.7729608447175873
+      },
+      "roc_target": {
+        "value": 0.7747,
+        "kind": "test",
+        "note": "HistGB, all 22 features incl. protected attributes"
+      },
+      "roc_verdict": "WIN"
+    },
+    {
+      "key": "frontiers_temporal",
+      "day": 28,
+      "design": "by_year5",
+      "policy": "ours",
+      "rows": 27553,
+      "expected_rows": 27553,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 5
+      },
+      "brier_mean": 0.20232529065654226,
+      "cal_slope_mean": 0.7133973634653914,
+      "roc_auc": {
+        "mean": 0.7505545198508847,
+        "sd": 0.0010691602067340392,
+        "ci95": [
+          0.7429949434885321,
+          0.7584348367166491
+        ],
+        "ci_method": "student-cluster bootstrap of the 5-seed mean",
+        "min": 0.7492215958085109,
+        "max": 0.751635513559061
+      },
+      "pr_auc": {
+        "mean": 0.7024578318841084,
+        "sd": 0.002010934650564903,
+        "ci95": [
+          0.691238484641858,
+          0.7137550712442208
+        ],
+        "ci_method": "student-cluster bootstrap of the 5-seed mean",
+        "min": 0.6996979105605574,
+        "max": 0.7047082612259647
+      },
+      "roc_target": {
+        "value": 0.709,
+        "kind": "test",
+        "note": "HistGB, behaviour only"
+      },
+      "roc_verdict": "WIN",
+      "vs_with_demographics_target": {
+        "target": 0.747,
+        "verdict": "TIE"
+      }
+    },
+    {
+      "key": "frontiers_temporal",
+      "day": 28,
+      "design": "by_year5",
+      "policy": "with_protected",
+      "rows": 27553,
+      "expected_rows": 27553,
+      "n_splits": 5,
+      "feature_sets": {
+        "standard": 5
+      },
+      "selected_models": {
+        "E1": 5
+      },
+      "brier_mean": 0.19969333023856883,
+      "cal_slope_mean": 0.7564129169923801,
+      "roc_auc": {
+        "mean": 0.7565844084734703,
+        "sd": 0.0011422828580459293,
+        "ci95": [
+          0.7489930822438275,
+          0.7642529410979078
+        ],
+        "ci_method": "student-cluster bootstrap of the 5-seed mean",
+        "min": 0.7548348683110435,
+        "max": 0.7575580903543946
+      },
+      "pr_auc": {
+        "mean": 0.7098261570547535,
+        "sd": 0.001619503472585409,
+        "ci95": [
+          0.6986601149536812,
+          0.7211117426969753
+        ],
+        "ci_method": "student-cluster bootstrap of the 5-seed mean",
+        "min": 0.7078536375919671,
+        "max": 0.7113216634337577
+      },
+      "roc_target": {
+        "value": 0.747,
+        "kind": "test",
+        "note": "random forest, all features incl. protected attributes"
+      },
+      "roc_verdict": "WIN"
+    }
+  ]
+}

@@ -1,0 +1,948 @@
+{
+  "H2": {
+    "cells": [
+      {
+        "dataset": "oulad",
+        "week": 0,
+        "n_cal": 6951,
+        "cal_logloss_raw": 0.6725056407791649,
+        "cal_logloss_crossfit": 0.6730780291398453,
+        "cal_brier_raw": 0.24006271541766824,
+        "cal_brier_crossfit": 0.24032815746988712,
+        "improves": false
+      },
+      {
+        "dataset": "oulad",
+        "week": 4,
+        "n_cal": 6506,
+        "cal_logloss_raw": 0.5644166668571843,
+        "cal_logloss_crossfit": 0.5639788706377136,
+        "cal_brier_raw": 0.19247429576191505,
+        "cal_brier_crossfit": 0.19238873513050686,
+        "improves": true
+      },
+      {
+        "dataset": "oulad",
+        "week": 8,
+        "n_cal": 6210,
+        "cal_logloss_raw": 0.4989150458322431,
+        "cal_logloss_crossfit": 0.49849281739746953,
+        "cal_brier_raw": 0.1668245781832182,
+        "cal_brier_crossfit": 0.16677543816725182,
+        "improves": true
+      },
+      {
+        "dataset": "oulad",
+        "week": 12,
+        "n_cal": 6019,
+        "cal_logloss_raw": 0.4535705277359835,
+        "cal_logloss_crossfit": 0.4525808261952134,
+        "cal_brier_raw": 0.14912011637023084,
+        "cal_brier_crossfit": 0.14893715139356944,
+        "improves": true
+      },
+      {
+        "dataset": "oulad",
+        "week": 16,
+        "n_cal": 5834,
+        "cal_logloss_raw": 0.4138955343460917,
+        "cal_logloss_crossfit": 0.4138161466196536,
+        "cal_brier_raw": 0.1341435587847114,
+        "cal_brier_crossfit": 0.13425377681142428,
+        "improves": true
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 0,
+        "n_cal": 1386,
+        "cal_logloss_raw": 0.7061748982097664,
+        "cal_logloss_crossfit": 0.6784915084661517,
+        "cal_brier_raw": 0.2565022198058305,
+        "cal_brier_crossfit": 0.2427176115680669,
+        "improves": true
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 4,
+        "n_cal": 1386,
+        "cal_logloss_raw": 0.6360390043053543,
+        "cal_logloss_crossfit": 0.6363906181681565,
+        "cal_brier_raw": 0.22296106883107986,
+        "cal_brier_crossfit": 0.22329502550525246,
+        "improves": false
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 8,
+        "n_cal": 1386,
+        "cal_logloss_raw": 0.5984783897509715,
+        "cal_logloss_crossfit": 0.5984295449084116,
+        "cal_brier_raw": 0.20596188518982206,
+        "cal_brier_crossfit": 0.20624824191400282,
+        "improves": true
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 12,
+        "n_cal": 1386,
+        "cal_logloss_raw": 0.5963439752569987,
+        "cal_logloss_crossfit": 0.5974180205068682,
+        "cal_brier_raw": 0.20481648025335933,
+        "cal_brier_crossfit": 0.2054371096602264,
+        "improves": false
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 16,
+        "n_cal": 1386,
+        "cal_logloss_raw": 0.588867080670763,
+        "cal_logloss_crossfit": 0.5896749190405687,
+        "cal_brier_raw": 0.2018787930834797,
+        "cal_brier_crossfit": 0.20236783215450743,
+        "improves": false
+      },
+      {
+        "dataset": "sed",
+        "week": 0,
+        "n_cal": 17497,
+        "cal_logloss_raw": 0.056693708020839596,
+        "cal_logloss_crossfit": 0.05664768857174017,
+        "cal_brier_raw": 0.010703696715422734,
+        "cal_brier_crossfit": 0.010705571961103695,
+        "improves": true
+      },
+      {
+        "dataset": "sed",
+        "week": 4,
+        "n_cal": 17497,
+        "cal_logloss_raw": 0.055205346337195614,
+        "cal_logloss_crossfit": 0.05523804192961446,
+        "cal_brier_raw": 0.010605104698913287,
+        "cal_brier_crossfit": 0.01060438486855256,
+        "improves": false
+      },
+      {
+        "dataset": "sed",
+        "week": 8,
+        "n_cal": 17497,
+        "cal_logloss_raw": 0.05369626626554494,
+        "cal_logloss_crossfit": 0.0537269034073266,
+        "cal_brier_raw": 0.010506816043825582,
+        "cal_brier_crossfit": 0.010487787017862843,
+        "improves": false
+      },
+      {
+        "dataset": "sed",
+        "week": 12,
+        "n_cal": 17497,
+        "cal_logloss_raw": 0.050703958500387405,
+        "cal_logloss_crossfit": 0.05069765732696594,
+        "cal_brier_raw": 0.010075300771358027,
+        "cal_brier_crossfit": 0.009975330350862557,
+        "improves": true
+      },
+      {
+        "dataset": "sed",
+        "week": 16,
+        "n_cal": 17497,
+        "cal_logloss_raw": 0.047264838060675794,
+        "cal_logloss_crossfit": 0.04716248203293311,
+        "cal_brier_raw": 0.009525171791902874,
+        "cal_brier_crossfit": 0.009363246933916285,
+        "improves": true
+      },
+      {
+        "dataset": "synthetic",
+        "week": 0,
+        "n_cal": 2627,
+        "cal_logloss_raw": 0.41764015609849076,
+        "cal_logloss_crossfit": 0.4183304581367048,
+        "cal_brier_raw": 0.13084816562357543,
+        "cal_brier_crossfit": 0.13108429678057168,
+        "improves": false
+      },
+      {
+        "dataset": "synthetic",
+        "week": 4,
+        "n_cal": 2766,
+        "cal_logloss_raw": 0.31019512357426254,
+        "cal_logloss_crossfit": 0.3117083648775181,
+        "cal_brier_raw": 0.09644509638315253,
+        "cal_brier_crossfit": 0.09682758817601182,
+        "improves": false
+      },
+      {
+        "dataset": "synthetic",
+        "week": 8,
+        "n_cal": 2614,
+        "cal_logloss_raw": 0.22429020107608075,
+        "cal_logloss_crossfit": 0.22473272923813348,
+        "cal_brier_raw": 0.06805869285055252,
+        "cal_brier_crossfit": 0.06816472858917519,
+        "improves": false
+      },
+      {
+        "dataset": "synthetic",
+        "week": 12,
+        "n_cal": 2614,
+        "cal_logloss_raw": 0.21272539025614381,
+        "cal_logloss_crossfit": 0.2132609461741097,
+        "cal_brier_raw": 0.06453211832053675,
+        "cal_brier_crossfit": 0.0647550184526243,
+        "improves": false
+      },
+      {
+        "dataset": "synthetic",
+        "week": 16,
+        "n_cal": 2614,
+        "cal_logloss_raw": 0.1815221515810764,
+        "cal_logloss_crossfit": 0.18178074648589673,
+        "cal_brier_raw": 0.05372925378666356,
+        "cal_brier_crossfit": 0.05390319273716578,
+        "improves": false
+      }
+    ],
+    "decision": {
+      "share_cells_improved": 0.6,
+      "mean_brier_not_worse": true,
+      "keep": false
+    },
+    "development_test": [
+      {
+        "dataset": "oulad",
+        "week": 0,
+        "test_logloss_raw": 0.6706740462770112,
+        "test_logloss_new": 0.6701344180217002,
+        "test_brier_raw": 0.23902931403081046,
+        "test_brier_new": 0.2387654653293309,
+        "test_slope_raw": 1.2489274694411543,
+        "test_slope_new": 1.154016773850274,
+        "test_logloss_diff_ci": [
+          -0.0008016989758934778,
+          -0.00022227118122000462
+        ]
+      },
+      {
+        "dataset": "oulad",
+        "week": 4,
+        "test_logloss_raw": 0.571756998890262,
+        "test_logloss_new": 0.5721484724012078,
+        "test_brier_raw": 0.19410041032891337,
+        "test_brier_new": 0.19415552059103744,
+        "test_slope_raw": 1.0067969660981444,
+        "test_slope_new": 0.9249888469686515,
+        "test_logloss_diff_ci": [
+          -0.0002587745167666633,
+          0.0011197342443784257
+        ]
+      },
+      {
+        "dataset": "oulad",
+        "week": 8,
+        "test_logloss_raw": 0.5149398412077602,
+        "test_logloss_new": 0.5162777235169828,
+        "test_brier_raw": 0.17122439109400492,
+        "test_brier_new": 0.17151790285779256,
+        "test_slope_raw": 0.9462001551014521,
+        "test_slope_new": 0.8712352325760415,
+        "test_logloss_diff_ci": [
+          0.0006307527058386414,
+          0.002081495510007997
+        ]
+      },
+      {
+        "dataset": "oulad",
+        "week": 12,
+        "test_logloss_raw": 0.47182708258896827,
+        "test_logloss_new": 0.4697311913800858,
+        "test_brier_raw": 0.1544783324582134,
+        "test_brier_new": 0.15383191606195393,
+        "test_slope_raw": 1.195945689392546,
+        "test_slope_new": 1.0566590694291296,
+        "test_logloss_diff_ci": [
+          -0.0030883369104568958,
+          -0.0011617856969907447
+        ]
+      },
+      {
+        "dataset": "oulad",
+        "week": 16,
+        "test_logloss_raw": 0.44692666135597026,
+        "test_logloss_new": 0.4485250451250223,
+        "test_brier_raw": 0.1451153063449547,
+        "test_brier_new": 0.1457312000247685,
+        "test_slope_raw": 0.9283835542515413,
+        "test_slope_new": 0.8743095834917384,
+        "test_logloss_diff_ci": [
+          0.0009469243731736174,
+          0.002239113200596701
+        ]
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 0,
+        "test_logloss_raw": 0.6971149275927435,
+        "test_logloss_new": 0.7060776905155672,
+        "test_brier_raw": 0.2519834679780689,
+        "test_brier_new": 0.2561954411301922,
+        "test_slope_raw": 10.549218516532278,
+        "test_slope_new": -2.8672351361411077,
+        "test_logloss_diff_ci": [
+          -0.00300242869837598,
+          0.02172897589810215
+        ]
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 4,
+        "test_logloss_raw": 0.6868166806449302,
+        "test_logloss_new": 0.7085895871175573,
+        "test_brier_raw": 0.23814837528103078,
+        "test_brier_new": 0.24213262488278464,
+        "test_slope_raw": 0.6752133587109067,
+        "test_slope_new": 0.5509031563052131,
+        "test_logloss_diff_ci": [
+          0.015527154911816577,
+          0.02888917403204799
+        ]
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 8,
+        "test_logloss_raw": 0.6434824869437564,
+        "test_logloss_new": 0.6572808357698817,
+        "test_brier_raw": 0.22317485424107525,
+        "test_brier_new": 0.22672029226533394,
+        "test_slope_raw": 0.7000488448455395,
+        "test_slope_new": 0.5820735211535558,
+        "test_logloss_diff_ci": [
+          0.009349659883266161,
+          0.018872559864729882
+        ]
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 12,
+        "test_logloss_raw": 0.5890280241136306,
+        "test_logloss_new": 0.5884058417308643,
+        "test_brier_raw": 0.20159500752758983,
+        "test_brier_new": 0.2012840586464836,
+        "test_slope_raw": 1.0973224089847378,
+        "test_slope_new": 0.964644789598911,
+        "test_logloss_diff_ci": [
+          -0.0027443516255992394,
+          0.0017638883536620475
+        ]
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 16,
+        "test_logloss_raw": 0.5821511153573394,
+        "test_logloss_new": 0.5805636762128195,
+        "test_brier_raw": 0.19843903276546715,
+        "test_brier_new": 0.19773753677828873,
+        "test_slope_raw": 1.1585652655674723,
+        "test_slope_new": 1.0227867327697056,
+        "test_logloss_diff_ci": [
+          -0.003797188780874444,
+          0.0006243641864555227
+        ]
+      },
+      {
+        "dataset": "sed",
+        "week": 0,
+        "test_logloss_raw": 0.05450900442110555,
+        "test_logloss_new": 0.054244014472455714,
+        "test_brier_raw": 0.010304675466434458,
+        "test_brier_new": 0.010297826162067642,
+        "test_slope_raw": 1.3778599837067433,
+        "test_slope_new": 1.114409129730876,
+        "test_logloss_diff_ci": [
+          -0.0005255980277618117,
+          -2.0145272305698163e-05
+        ]
+      },
+      {
+        "dataset": "sed",
+        "week": 4,
+        "test_logloss_raw": 0.05246743037878452,
+        "test_logloss_new": 0.05208566903449964,
+        "test_brier_raw": 0.010199049657129415,
+        "test_brier_new": 0.010170100722618527,
+        "test_slope_raw": 1.3835526221878263,
+        "test_slope_new": 1.156177008405068,
+        "test_logloss_diff_ci": [
+          -0.0006561518528031612,
+          -0.00011601372998270787
+        ]
+      },
+      {
+        "dataset": "sed",
+        "week": 8,
+        "test_logloss_raw": 0.05026600305376609,
+        "test_logloss_new": 0.04976190994110936,
+        "test_brier_raw": 0.010063699209123991,
+        "test_brier_new": 0.010002795825760961,
+        "test_slope_raw": 1.4395809405654367,
+        "test_slope_new": 1.2277018480831454,
+        "test_logloss_diff_ci": [
+          -0.000766474159336737,
+          -0.00025801008073626433
+        ]
+      },
+      {
+        "dataset": "sed",
+        "week": 12,
+        "test_logloss_raw": 0.04799811431667587,
+        "test_logloss_new": 0.04770374650969399,
+        "test_brier_raw": 0.009756589876906452,
+        "test_brier_new": 0.009666290230066137,
+        "test_slope_raw": 1.2384501820351896,
+        "test_slope_new": 1.09277935857633,
+        "test_logloss_diff_ci": [
+          -0.0005288228954784384,
+          -4.987587442534942e-05
+        ]
+      },
+      {
+        "dataset": "sed",
+        "week": 16,
+        "test_logloss_raw": 0.04653771967307346,
+        "test_logloss_new": 0.04639164172239815,
+        "test_brier_raw": 0.009361580323340227,
+        "test_brier_new": 0.009228163127027171,
+        "test_slope_raw": 1.1307259336953983,
+        "test_slope_new": 0.9860982559288568,
+        "test_logloss_diff_ci": [
+          -0.00045480762772925724,
+          0.00016480385587535275
+        ]
+      },
+      {
+        "dataset": "synthetic",
+        "week": 0,
+        "test_logloss_raw": 0.4509884898083725,
+        "test_logloss_new": 0.45114591892285777,
+        "test_brier_raw": 0.14376062266988657,
+        "test_brier_new": 0.1437533551179334,
+        "test_slope_raw": 0.983809193622697,
+        "test_slope_new": 0.9386681401967659,
+        "test_logloss_diff_ci": [
+          -0.0005784773379626906,
+          0.0008726017659681502
+        ]
+      },
+      {
+        "dataset": "synthetic",
+        "week": 4,
+        "test_logloss_raw": 0.33362868255687833,
+        "test_logloss_new": 0.3337296968715383,
+        "test_brier_raw": 0.1044432143117844,
+        "test_brier_new": 0.10441778857590904,
+        "test_slope_raw": 0.9865886501411659,
+        "test_slope_new": 0.9615833066894125,
+        "test_logloss_diff_ci": [
+          -0.00030679226774619345,
+          0.0004549751696225038
+        ]
+      },
+      {
+        "dataset": "synthetic",
+        "week": 8,
+        "test_logloss_raw": 0.2863770808119894,
+        "test_logloss_new": 0.2885940481542316,
+        "test_brier_raw": 0.08282942789024815,
+        "test_brier_new": 0.08310572531030332,
+        "test_slope_raw": 0.7195810330235846,
+        "test_slope_new": 0.6910073519647948,
+        "test_logloss_diff_ci": [
+          0.0012614781253467086,
+          0.0031549042165286553
+        ]
+      },
+      {
+        "dataset": "synthetic",
+        "week": 12,
+        "test_logloss_raw": 0.27183806449244735,
+        "test_logloss_new": 0.2743610299657893,
+        "test_brier_raw": 0.07958451669849881,
+        "test_brier_new": 0.08000821518395375,
+        "test_slope_raw": 0.7094663032090507,
+        "test_slope_new": 0.6766182141194036,
+        "test_logloss_diff_ci": [
+          0.0016147059964879528,
+          0.003683204215984339
+        ]
+      },
+      {
+        "dataset": "synthetic",
+        "week": 16,
+        "test_logloss_raw": 0.23212164816609784,
+        "test_logloss_new": 0.23563821037537105,
+        "test_brier_raw": 0.06776873295073259,
+        "test_brier_new": 0.06834421620233781,
+        "test_slope_raw": 0.7730699471143878,
+        "test_slope_new": 0.7037479274269204,
+        "test_logloss_diff_ci": [
+          0.0019958469928607614,
+          0.005006729814785015
+        ]
+      }
+    ]
+  },
+  "H3": {
+    "cells": [
+      {
+        "dataset": "oulad",
+        "week": 0,
+        "model": "B1",
+        "cal_qwk_argmax": 0.08127674674641261,
+        "cal_qwk_median": 0.051480771988332674,
+        "cal_qwk_expected": 0.026749917824960834,
+        "cal_exact_argmax": 0.5102792862684251,
+        "cal_exact_median": 0.5065942591155935,
+        "cal_exact_expected": 0.5023273855702095
+      },
+      {
+        "dataset": "oulad",
+        "week": 0,
+        "model": "C1",
+        "cal_qwk_argmax": 0.09196681713516486,
+        "cal_qwk_median": 0.06347763344948276,
+        "cal_qwk_expected": 0.02276291782484796,
+        "cal_exact_argmax": 0.5032971295577967,
+        "cal_exact_median": 0.5048487199379363,
+        "cal_exact_expected": 0.5017455391776571
+      },
+      {
+        "dataset": "oulad",
+        "week": 4,
+        "model": "B1",
+        "cal_qwk_argmax": 0.3349692371302133,
+        "cal_qwk_median": 0.33856652375823426,
+        "cal_qwk_expected": 0.3215172388002412,
+        "cal_exact_argmax": 0.56421133821828,
+        "cal_exact_median": 0.5750096413420748,
+        "cal_exact_expected": 0.5782876976475125
+      },
+      {
+        "dataset": "oulad",
+        "week": 4,
+        "model": "C1",
+        "cal_qwk_argmax": 0.3743123390464457,
+        "cal_qwk_median": 0.3553411127332885,
+        "cal_qwk_expected": 0.32199023651496395,
+        "cal_exact_argmax": 0.5921712302352488,
+        "cal_exact_median": 0.591785576552256,
+        "cal_exact_expected": 0.5852294639413806
+      },
+      {
+        "dataset": "oulad",
+        "week": 8,
+        "model": "B1",
+        "cal_qwk_argmax": 0.47010793242653914,
+        "cal_qwk_median": 0.4602570040615005,
+        "cal_qwk_expected": 0.4482697077883472,
+        "cal_exact_argmax": 0.6417967996915366,
+        "cal_exact_median": 0.6425679583574321,
+        "cal_exact_expected": 0.6406400616926933
+      },
+      {
+        "dataset": "oulad",
+        "week": 8,
+        "model": "C1",
+        "cal_qwk_argmax": 0.4525765353551453,
+        "cal_qwk_median": 0.4343100398237968,
+        "cal_qwk_expected": 0.41531720871649425,
+        "cal_exact_argmax": 0.6389049546944284,
+        "cal_exact_median": 0.6342780026990553,
+        "cal_exact_expected": 0.6313861577019472
+      },
+      {
+        "dataset": "oulad",
+        "week": 12,
+        "model": "B1",
+        "cal_qwk_argmax": 0.5191740108385694,
+        "cal_qwk_median": 0.5188699247166487,
+        "cal_qwk_expected": 0.5183266150929546,
+        "cal_exact_argmax": 0.6468208092485549,
+        "cal_exact_median": 0.653179190751445,
+        "cal_exact_expected": 0.6624277456647398
+      },
+      {
+        "dataset": "oulad",
+        "week": 12,
+        "model": "C1",
+        "cal_qwk_argmax": 0.5367076520494163,
+        "cal_qwk_median": 0.5257191053973558,
+        "cal_qwk_expected": 0.5092690113269966,
+        "cal_exact_argmax": 0.6732177263969171,
+        "cal_exact_median": 0.6720616570327553,
+        "cal_exact_expected": 0.6691714836223507
+      },
+      {
+        "dataset": "oulad",
+        "week": 16,
+        "model": "B1",
+        "cal_qwk_argmax": 0.5332788610867317,
+        "cal_qwk_median": 0.5281013716218835,
+        "cal_qwk_expected": 0.522949421848429,
+        "cal_exact_argmax": 0.6907514450867052,
+        "cal_exact_median": 0.6895953757225434,
+        "cal_exact_expected": 0.6872832369942197
+      },
+      {
+        "dataset": "oulad",
+        "week": 16,
+        "model": "C1",
+        "cal_qwk_argmax": 0.5644655541329517,
+        "cal_qwk_median": 0.5482371205820668,
+        "cal_qwk_expected": 0.5356352821887393,
+        "cal_exact_argmax": 0.7044315992292871,
+        "cal_exact_median": 0.6978805394990366,
+        "cal_exact_expected": 0.6946050096339114
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 0,
+        "model": "B1",
+        "cal_qwk_argmax": 0.0,
+        "cal_qwk_median": 0.0,
+        "cal_qwk_expected": 0.0,
+        "cal_exact_argmax": 0.24981844589687727,
+        "cal_exact_median": 0.2570806100217865,
+        "cal_exact_expected": 0.2570806100217865
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 0,
+        "model": "C1",
+        "cal_qwk_argmax": 0.0,
+        "cal_qwk_median": 0.0,
+        "cal_qwk_expected": 0.0,
+        "cal_exact_argmax": 0.24981844589687727,
+        "cal_exact_median": 0.2570806100217865,
+        "cal_exact_expected": 0.2570806100217865
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 4,
+        "model": "B1",
+        "cal_qwk_argmax": 0.27097095579476305,
+        "cal_qwk_median": 0.19977811237023546,
+        "cal_qwk_expected": 0.14289306352489195,
+        "cal_exact_argmax": 0.3057371096586783,
+        "cal_exact_median": 0.2657952069716776,
+        "cal_exact_expected": 0.2512708787218591
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 4,
+        "model": "C1",
+        "cal_qwk_argmax": 0.22983649820533558,
+        "cal_qwk_median": 0.08059516731160998,
+        "cal_qwk_expected": 0.035694806375371035,
+        "cal_exact_argmax": 0.27233115468409586,
+        "cal_exact_median": 0.2585330428467683,
+        "cal_exact_expected": 0.2541757443718228
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 8,
+        "model": "B1",
+        "cal_qwk_argmax": 0.30675566156461465,
+        "cal_qwk_median": 0.2394896537429615,
+        "cal_qwk_expected": 0.1664506126596791,
+        "cal_exact_argmax": 0.2570806100217865,
+        "cal_exact_median": 0.2585330428467683,
+        "cal_exact_expected": 0.24691358024691357
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 8,
+        "model": "C1",
+        "cal_qwk_argmax": 0.30126857557085907,
+        "cal_qwk_median": 0.09861392915637901,
+        "cal_qwk_expected": 0.01178346227350302,
+        "cal_exact_argmax": 0.3028322440087146,
+        "cal_exact_median": 0.25635439360929557,
+        "cal_exact_expected": 0.25780682643427744
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 12,
+        "model": "B1",
+        "cal_qwk_argmax": 0.3957271521329331,
+        "cal_qwk_median": 0.36056327623620665,
+        "cal_qwk_expected": 0.2959177041039618,
+        "cal_exact_argmax": 0.3391430646332607,
+        "cal_exact_median": 0.2999273783587509,
+        "cal_exact_expected": 0.26289034132171385
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 12,
+        "model": "C1",
+        "cal_qwk_argmax": 0.3525771193846492,
+        "cal_qwk_median": 0.2642596730565683,
+        "cal_qwk_expected": 0.24156216711207457,
+        "cal_exact_argmax": 0.3297022512708787,
+        "cal_exact_median": 0.2607116920842411,
+        "cal_exact_expected": 0.2607116920842411
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 16,
+        "model": "B1",
+        "cal_qwk_argmax": 0.39984746345824107,
+        "cal_qwk_median": 0.37492350997429935,
+        "cal_qwk_expected": 0.2769749837175285,
+        "cal_exact_argmax": 0.3137254901960784,
+        "cal_exact_median": 0.3028322440087146,
+        "cal_exact_expected": 0.2607116920842411
+      },
+      {
+        "dataset": "kuleuven",
+        "week": 16,
+        "model": "C1",
+        "cal_qwk_argmax": 0.3394322403071097,
+        "cal_qwk_median": 0.20272565287599542,
+        "cal_qwk_expected": 0.1684883888051174,
+        "cal_exact_argmax": 0.32316630355846043,
+        "cal_exact_median": 0.25272331154684097,
+        "cal_exact_expected": 0.25562817719680464
+      },
+      {
+        "dataset": "sed",
+        "week": 0,
+        "model": "B1",
+        "cal_qwk_argmax": 0.07901556967273471,
+        "cal_qwk_median": 0.18498879027162152,
+        "cal_qwk_expected": 0.20055438475411347,
+        "cal_exact_argmax": 0.3302280390924158,
+        "cal_exact_median": 0.24855689546779447,
+        "cal_exact_expected": 0.22855346630851003
+      },
+      {
+        "dataset": "sed",
+        "week": 0,
+        "model": "C1",
+        "cal_qwk_argmax": 0.08922950730566281,
+        "cal_qwk_median": 0.19947115106443802,
+        "cal_qwk_expected": 0.21064149587376535,
+        "cal_exact_argmax": 0.31902611876321657,
+        "cal_exact_median": 0.2530719551923187,
+        "cal_exact_expected": 0.21735154597931075
+      },
+      {
+        "dataset": "sed",
+        "week": 4,
+        "model": "B1",
+        "cal_qwk_argmax": 0.10457539662134174,
+        "cal_qwk_median": 0.1918618528914905,
+        "cal_qwk_expected": 0.21091720631689392,
+        "cal_exact_argmax": 0.32737040635537523,
+        "cal_exact_median": 0.24907126936046178,
+        "cal_exact_expected": 0.2279247871063611
+      },
+      {
+        "dataset": "sed",
+        "week": 4,
+        "model": "C1",
+        "cal_qwk_argmax": 0.1597313857458964,
+        "cal_qwk_median": 0.22999543817489376,
+        "cal_qwk_expected": 0.23962941331707044,
+        "cal_exact_argmax": 0.31233925815854147,
+        "cal_exact_median": 0.24444190432645596,
+        "cal_exact_expected": 0.21369377607589873
+      },
+      {
+        "dataset": "sed",
+        "week": 8,
+        "model": "B1",
+        "cal_qwk_argmax": 0.11927842764387064,
+        "cal_qwk_median": 0.2121417643343767,
+        "cal_qwk_expected": 0.2186924478259742,
+        "cal_exact_argmax": 0.32462707892781617,
+        "cal_exact_median": 0.252671886609133,
+        "cal_exact_expected": 0.22695319197576727
+      },
+      {
+        "dataset": "sed",
+        "week": 8,
+        "model": "C1",
+        "cal_qwk_argmax": 0.18598714201774713,
+        "cal_qwk_median": 0.25352389526200636,
+        "cal_qwk_expected": 0.23882298778839117,
+        "cal_exact_argmax": 0.30508087100645825,
+        "cal_exact_median": 0.2436417671600846,
+        "cal_exact_expected": 0.19420472080928158
+      },
+      {
+        "dataset": "sed",
+        "week": 12,
+        "model": "B1",
+        "cal_qwk_argmax": 0.13553709084823207,
+        "cal_qwk_median": 0.22734076021871685,
+        "cal_qwk_expected": 0.23111770960624933,
+        "cal_exact_argmax": 0.3258844373321141,
+        "cal_exact_median": 0.2527290392638738,
+        "cal_exact_expected": 0.22295250614391038
+      },
+      {
+        "dataset": "sed",
+        "week": 12,
+        "model": "C1",
+        "cal_qwk_argmax": 0.19854660315257233,
+        "cal_qwk_median": 0.2782037399664471,
+        "cal_qwk_expected": 0.25974450957382356,
+        "cal_exact_argmax": 0.3070812139223867,
+        "cal_exact_median": 0.24449905698119678,
+        "cal_exact_expected": 0.19083271417957365
+      },
+      {
+        "dataset": "sed",
+        "week": 16,
+        "model": "B1",
+        "cal_qwk_argmax": 0.13982956646050837,
+        "cal_qwk_median": 0.2308287238577692,
+        "cal_qwk_expected": 0.23446076747988898,
+        "cal_exact_argmax": 0.3245699262730754,
+        "cal_exact_median": 0.2567297250957307,
+        "cal_exact_expected": 0.22238097959650227
+      },
+      {
+        "dataset": "sed",
+        "week": 16,
+        "model": "C1",
+        "cal_qwk_argmax": 0.2346168362612222,
+        "cal_qwk_median": 0.2913817077247326,
+        "cal_qwk_expected": 0.2690076497738467,
+        "cal_exact_argmax": 0.31171057895639254,
+        "cal_exact_median": 0.24604217865919872,
+        "cal_exact_expected": 0.18546036463393725
+      },
+      {
+        "dataset": "synthetic",
+        "week": 0,
+        "model": "B1",
+        "cal_qwk_argmax": 0.39143593970114965,
+        "cal_qwk_median": 0.4433460852222304,
+        "cal_qwk_expected": 0.41117657032994714,
+        "cal_exact_argmax": 0.22968624296057924,
+        "cal_exact_median": 0.16331456154465004,
+        "cal_exact_expected": 0.11263073209975864
+      },
+      {
+        "dataset": "synthetic",
+        "week": 0,
+        "model": "C1",
+        "cal_qwk_argmax": 0.4234667238021538,
+        "cal_qwk_median": 0.4247615099229398,
+        "cal_qwk_expected": 0.38037546384286947,
+        "cal_exact_argmax": 0.23853580048270315,
+        "cal_exact_median": 0.16090104585679807,
+        "cal_exact_expected": 0.10740144810941271
+      },
+      {
+        "dataset": "synthetic",
+        "week": 4,
+        "model": "B1",
+        "cal_qwk_argmax": 0.7063854465569046,
+        "cal_qwk_median": 0.7326058598297109,
+        "cal_qwk_expected": 0.7332553782646689,
+        "cal_exact_argmax": 0.3684009181331293,
+        "cal_exact_median": 0.3175210405508799,
+        "cal_exact_expected": 0.2563121652639633
+      },
+      {
+        "dataset": "synthetic",
+        "week": 4,
+        "model": "C1",
+        "cal_qwk_argmax": 0.7017519141761116,
+        "cal_qwk_median": 0.7322784783876501,
+        "cal_qwk_expected": 0.7207609981561673,
+        "cal_exact_argmax": 0.3680183626625861,
+        "cal_exact_median": 0.31713848508033665,
+        "cal_exact_expected": 0.2019892884468248
+      },
+      {
+        "dataset": "synthetic",
+        "week": 8,
+        "model": "B1",
+        "cal_qwk_argmax": 0.764268377359531,
+        "cal_qwk_median": 0.7891040494003364,
+        "cal_qwk_expected": 0.7912341294336936,
+        "cal_exact_argmax": 0.39671002295332825,
+        "cal_exact_median": 0.36763580719204286,
+        "cal_exact_expected": 0.31216526396327465
+      },
+      {
+        "dataset": "synthetic",
+        "week": 8,
+        "model": "C1",
+        "cal_qwk_argmax": 0.7650169344540125,
+        "cal_qwk_median": 0.7850534549462518,
+        "cal_qwk_expected": 0.7829622719393572,
+        "cal_exact_argmax": 0.40512624330527924,
+        "cal_exact_median": 0.36687069625095636,
+        "cal_exact_expected": 0.2746748278500383
+      },
+      {
+        "dataset": "synthetic",
+        "week": 12,
+        "model": "B1",
+        "cal_qwk_argmax": 0.8007178402755949,
+        "cal_qwk_median": 0.8227572953296157,
+        "cal_qwk_expected": 0.8250808115242333,
+        "cal_exact_argmax": 0.4433817903596021,
+        "cal_exact_median": 0.4204284621270084,
+        "cal_exact_expected": 0.38485080336648814
+      },
+      {
+        "dataset": "synthetic",
+        "week": 12,
+        "model": "C1",
+        "cal_qwk_argmax": 0.8079930533085433,
+        "cal_qwk_median": 0.8218862985840691,
+        "cal_qwk_expected": 0.8268516470564362,
+        "cal_exact_argmax": 0.4560061208875287,
+        "cal_exact_median": 0.4441469013006886,
+        "cal_exact_expected": 0.3481254781943382
+      },
+      {
+        "dataset": "synthetic",
+        "week": 16,
+        "model": "B1",
+        "cal_qwk_argmax": 0.8847926196316837,
+        "cal_qwk_median": 0.8907272021340219,
+        "cal_qwk_expected": 0.8918069276080542,
+        "cal_exact_argmax": 0.5309869931140015,
+        "cal_exact_median": 0.5382555470543229,
+        "cal_exact_expected": 0.5394032134659525
+      },
+      {
+        "dataset": "synthetic",
+        "week": 16,
+        "model": "C1",
+        "cal_qwk_argmax": 0.8932629812029891,
+        "cal_qwk_median": 0.8964190252258729,
+        "cal_qwk_expected": 0.8980598454847633,
+        "cal_exact_argmax": 0.5803366488140781,
+        "cal_exact_median": 0.5707727620504973,
+        "cal_exact_expected": 0.508416220351951
+      }
+    ],
+    "decision": {
+      "mean_cal_qwk_by_rule": {
+        "argmax": 0.2667199626031962,
+        "median": 0.2648349135541113,
+        "expected": 0.24320471062697063
+      },
+      "best_rule": "argmax",
+      "keep": false,
+      "rule": "argmax"
+    },
+    "development_test": []
+  }
+}

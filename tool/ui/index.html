@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Prediction Prototype - Advising Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app">
+    <aside class="side" id="side" aria-label="Main">
+      <div class="word"><span class="mk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 12 L6 7 L9 10 L14 4"/></svg></span>Student Prediction</div>
+      <nav aria-label="Main">
+        <ul class="nav" id="nav">
+          <li><a href="#/overview" data-route="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a></li>
+          <li class="navhead" aria-hidden="true">Students</li>
+          <li><a href="#/cohort" data-route="cohort"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.4.2 4 2 4.5 5.4"/></svg>Class view</a></li>
+          <li><a href="#/student" data-route="student"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.8 3.4-6 7-6s6.3 2.2 7 6"/></svg>One student</a></li>
+          <li class="navhead" aria-hidden="true">Tools</li>
+          <li><a href="#/batch" data-route="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Score a file</a></li>
+          <li><a href="#/evaluation" data-route="evaluation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H3"/></svg>Model quality</a></li>
+          <li class="navhead" aria-hidden="true">Settings &amp; help</li>
+          <li><a href="#/settings" data-route="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</a></li>
+          <li><a href="#/docs" data-route="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/></svg>Reference</a></li>
+        </ul>
+      </nav>
+      <div class="side-foot">
+        <div id="mode-banner" class="mode-banner" role="region" aria-label="Data mode"></div>
+        <p class="advis">Advisory use only. A person reviews every flag before any outreach.</p>
+      </div>
+    </aside>
+    <div class="main-col">
+      <div class="mobilebar">
+        <span class="word"><span class="mk" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 12 L6 7 L9 10 L14 4"/></svg></span>Student Prediction</span>
+        <button type="button" class="btn ghost" id="menu-btn" aria-controls="side" aria-expanded="false">Menu</button>
+      </div>
+      <header class="top" id="top">
+        <div class="in">
+          <div><p class="crumb" id="crumb"></p><h1 id="title" tabindex="-1">Loading...</h1></div>
+          <div class="actions" id="actions"></div>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <p class="loading">Loading...</p>
+      </main>
+      <footer class="footer">
+        <p><strong>Advisory use only.</strong> Every flag is a support signal that a human advisor must review in context before any outreach.
+          Not for admission, grading, discipline or any automated decision.</p>
+      </footer>
+    </div>
+  </div>
+  <div id="live" class="visually-hidden" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

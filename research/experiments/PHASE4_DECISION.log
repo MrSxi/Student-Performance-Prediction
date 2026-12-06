@@ -1,0 +1,68 @@
+﻿day 14 fold0: deployed standard 0.7383 | widened standard 0.7383 | diff +0.0000 (49s)
+day 14 fold1: deployed standard 0.7655 | widened standard 0.7655 | diff +0.0000 (57s)
+day 14 fold2: deployed standard 0.7346 | widened standard 0.7346 | diff +0.0000 (61s)
+day 14 fold3: deployed standard 0.7391 | widened standard 0.7391 | diff +0.0000 (60s)
+day 14 fold4: deployed standard 0.7331 | widened standard 0.7331 | diff +0.0000 (65s)
+day 28 fold0: deployed standard 0.8003 | widened standard 0.8003 | diff +0.0000 (79s)
+day 28 fold1: deployed standard 0.8049 | widened standard 0.8049 | diff +0.0000 (86s)
+day 28 fold2: deployed standard 0.7821 | widened standard 0.7821 | diff +0.0000 (88s)
+day 28 fold3: deployed standard 0.7900 | widened standard 0.7900 | diff +0.0000 (93s)
+day 28 fold4: deployed standard 0.7946 | widened standard 0.7946 | diff +0.0000 (98s)
+day 56 fold0: deployed standard 0.8047 | widened standard 0.8047 | diff +0.0000 (97s)
+day 56 fold1: deployed standard 0.8258 | widened standard 0.8258 | diff +0.0000 (104s)
+day 56 fold2: deployed standard 0.8171 | widened standard 0.8171 | diff +0.0000 (108s)
+day 56 fold3: deployed standard 0.8299 | widened standard 0.8299 | diff +0.0000 (115s)
+day 56 fold4: deployed standard 0.8327 | widened standard 0.8327 | diff +0.0000 (122s)
+{
+  "fold_seed": 7,
+  "score_seed": 700,
+  "score_frac": 0.25,
+  "days": [
+    14,
+    28,
+    56
+  ],
+  "fold_avg_diff": {
+    "fold0": 0.0,
+    "fold1": 0.0,
+    "fold2": 0.0,
+    "fold3": 0.0,
+    "fold4": 0.0
+  },
+  "day_avg_diff": {
+    "14": 0.0,
+    "28": 0.0,
+    "56": 0.0
+  },
+  "checks": {
+    "gain": {
+      "value": 0.0,
+      "threshold": 0.003,
+      "pass": false
+    },
+    "folds": {
+      "value": 0,
+      "threshold": 4,
+      "pass": false
+    },
+    "no_harm": {
+      "value": 0.0,
+      "threshold": -0.002,
+      "pass": true
+    }
+  },
+  "decision": "DO NOT ADOPT",
+  "mean_roc_auc": {
+    "deployed": {
+      "14": 0.7421125556189799,
+      "28": 0.7943610181365159,
+      "56": 0.8220473614685015
+    },
+    "widened": {
+      "14": 0.7421125556189799,
+      "28": 0.7943610181365159,
+      "56": 0.8220473614685015
+    }
+  },
+  "seconds": 1333.9
+}

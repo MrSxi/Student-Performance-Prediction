@@ -1,0 +1,1869 @@
+{
+  "cells": [
+    {
+      "dataset": "oulad",
+      "week": 0,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.5969213708624576,
+      "c1_cal_wide": 0.5969213708624576,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 0,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.09196681713516486,
+      "c1_cal_wide": 0.092335813359251,
+      "delta": 0.00036899622408614885,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 0,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 24.255247742034033,
+      "c1_cal_wide": 24.255247742034033,
+      "delta": -0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 4,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.7702019054666691,
+      "c1_cal_wide": 0.7703266382645899,
+      "delta": 0.00012473279792080127,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 7,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 4,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.3743123390464457,
+      "c1_cal_wide": 0.3743123390464457,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 4,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 17.79853221067724,
+      "c1_cal_wide": 17.79853221067724,
+      "delta": -0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 8,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.8048816921579572,
+      "c1_cal_wide": 0.8075369100167902,
+      "delta": 0.0026552178588329367,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 7,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 8,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.4525765353551453,
+      "c1_cal_wide": 0.4551464502752609,
+      "delta": 0.0025699149201156013,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 7,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 8,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 13.127856957964884,
+      "c1_cal_wide": 13.056331772343741,
+      "delta": 0.07152518562114274,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 20
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 12,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.8392811273200026,
+      "c1_cal_wide": 0.8401034848262807,
+      "delta": 0.0008223575062781263,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 7,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 12,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.5367076520494163,
+      "c1_cal_wide": 0.5377363886594309,
+      "delta": 0.001028736610014569,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 12,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 10.59794120377374,
+      "c1_cal_wide": 10.59794120377374,
+      "delta": -0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 16,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.861248996666366,
+      "c1_cal_wide": 0.8638038726006607,
+      "delta": 0.002554875934294709,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 7,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 16,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.5644655541329517,
+      "c1_cal_wide": 0.5644655541329517,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "oulad",
+      "week": 16,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 7.5286642928736836,
+      "c1_cal_wide": 7.5286642928736836,
+      "delta": -0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 0,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.4148629148629149,
+      "c1_cal_wide": 0.4148629148629149,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "B0",
+      "selected_wide": "B0"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 0,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.0,
+      "c1_cal_wide": 0.0,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "B0",
+      "selected_wide": "B0"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 4,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.533443778958125,
+      "c1_cal_wide": 0.535981476252008,
+      "delta": 0.002537697293882979,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 100,
+        "num_leaves": 3,
+        "learning_rate": 0.1,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 4,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.22983649820533558,
+      "c1_cal_wide": 0.18211778151969182,
+      "delta": -0.04771871668564376,
+      "within_margin": false,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 8,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.6132725077709437,
+      "c1_cal_wide": 0.6153137489599518,
+      "delta": 0.0020412411890081694,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 8,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.30126857557085907,
+      "c1_cal_wide": 0.29704383093460895,
+      "delta": -0.004224744636250111,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 12,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.6240610858753838,
+      "c1_cal_wide": 0.6240610858753838,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 12,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.3525771193846492,
+      "c1_cal_wide": 0.3684181518324384,
+      "delta": 0.015841032447789227,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 100,
+        "num_leaves": 3,
+        "learning_rate": 0.1,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 16,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.6518482994209875,
+      "c1_cal_wide": 0.6545983432769057,
+      "delta": 0.0027500438559181495,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 100,
+        "num_leaves": 3,
+        "learning_rate": 0.1,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 16,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.3394322403071097,
+      "c1_cal_wide": 0.32381353734439833,
+      "delta": -0.015618702962711395,
+      "within_margin": false,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 0,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.027588492702867257,
+      "c1_cal_wide": 0.027588492702867257,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 0,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.08922950730566281,
+      "c1_cal_wide": 0.08922950730566281,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "sed",
+      "week": 0,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 8.686706852262962,
+      "c1_cal_wide": 8.686706852262962,
+      "delta": -0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.05292343076148821,
+      "c1_cal_wide": 0.05292343076148821,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.1597313857458964,
+      "c1_cal_wide": 0.16811711393990336,
+      "delta": 0.008385728194006958,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 20
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 8.683389297147254,
+      "c1_cal_wide": 8.765818778513669,
+      "delta": -0.08242948136641459,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "min_child_samples": 100
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.05505109706834912,
+      "c1_cal_wide": 0.05505109706834912,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.18598714201774713,
+      "c1_cal_wide": 0.22876355246599867,
+      "delta": 0.042776410448251534,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "min_child_samples": 100
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 8.659001382445568,
+      "c1_cal_wide": 8.680344151088526,
+      "delta": -0.02134276864295792,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "min_child_samples": 100
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.1476708001395937,
+      "c1_cal_wide": 0.1476708001395937,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 15,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.19854660315257233,
+      "c1_cal_wide": 0.21397985853701051,
+      "delta": 0.015433255384438183,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 20
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 8.57158757460057,
+      "c1_cal_wide": 8.60187899894744,
+      "delta": -0.030291424346868823,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "min_child_samples": 100
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.21561102804075225,
+      "c1_cal_wide": 0.21561102804075225,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.2346168362612222,
+      "c1_cal_wide": 0.24648959605980092,
+      "delta": 0.011872759798578714,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 20
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "head": "score_proxy",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 8.552202883826444,
+      "c1_cal_wide": 8.604341169230754,
+      "delta": -0.052138285404309315,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 500,
+        "num_leaves": 31,
+        "learning_rate": 0.03,
+        "min_child_samples": 60
+      },
+      "params_wide": {
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "min_child_samples": 100
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 0,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.3516383065936245,
+      "c1_cal_wide": 0.3516383065936245,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 0,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.4234667238021538,
+      "c1_cal_wide": 0.43230375637727647,
+      "delta": 0.008837032575122694,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 0,
+      "head": "term_gpa",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 0.7150535054081918,
+      "c1_cal_wide": 0.7205145160901962,
+      "delta": -0.005461010682004441,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 100,
+        "num_leaves": 3,
+        "learning_rate": 0.1,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 0,
+      "head": "risk_gpa",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.6004772065068019,
+      "c1_cal_wide": 0.6098454653531871,
+      "delta": 0.009368258846385147,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 4,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.6299925182443394,
+      "c1_cal_wide": 0.6299925182443394,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 4,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.7017519141761116,
+      "c1_cal_wide": 0.6977553202053591,
+      "delta": -0.003996593970752471,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 100,
+        "num_leaves": 3,
+        "learning_rate": 0.1,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 4,
+      "head": "term_gpa",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 0.3453000462300814,
+      "c1_cal_wide": 0.3453000462300814,
+      "delta": -0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 4,
+      "head": "risk_gpa",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.8736540578440425,
+      "c1_cal_wide": 0.8763858738554006,
+      "delta": 0.002731816011358079,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 8,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.6513517578292055,
+      "c1_cal_wide": 0.6513517578292055,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 8,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.7650169344540125,
+      "c1_cal_wide": 0.7672683760090635,
+      "delta": 0.0022514415550509703,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 8,
+      "head": "term_gpa",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 0.3162357184782845,
+      "c1_cal_wide": 0.3152327997804831,
+      "delta": 0.001002918697801447,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 7,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 8,
+      "head": "risk_gpa",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.9025032049826347,
+      "c1_cal_wide": 0.8985366117685607,
+      "delta": -0.003966593214073999,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 12,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.6834035342642958,
+      "c1_cal_wide": 0.6834035342642958,
+      "delta": 0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 12,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.8079930533085433,
+      "c1_cal_wide": 0.8071309713890029,
+      "delta": -0.0008620819195404028,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 12,
+      "head": "term_gpa",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 0.28415032048615174,
+      "c1_cal_wide": 0.28423829111847415,
+      "delta": -8.797063232240943e-05,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 300,
+        "num_leaves": 7,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 12,
+      "head": "risk_gpa",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.9201197077795898,
+      "c1_cal_wide": 0.920376036653175,
+      "delta": 0.00025632887358517653,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 100,
+        "num_leaves": 3,
+        "learning_rate": 0.1,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 16,
+      "head": "risk_fw",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.7699866264498435,
+      "c1_cal_wide": 0.7731230315821049,
+      "delta": 0.003136405132261433,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "E1",
+      "selected_wide": "E1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 16,
+      "head": "letter",
+      "kind": "ordinal",
+      "metric": "qwk",
+      "c1_cal_baseline": 0.8932629812029891,
+      "c1_cal_wide": 0.8914762456573805,
+      "delta": -0.0017867355456085976,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 200,
+        "num_leaves": 3,
+        "learning_rate": 0.05,
+        "min_child_samples": 160
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 16,
+      "head": "term_gpa",
+      "kind": "regression",
+      "metric": "mae",
+      "c1_cal_baseline": 0.2063413996477849,
+      "c1_cal_wide": 0.2063413996477849,
+      "delta": -0.0,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "selected_baseline": "C1",
+      "selected_wide": "C1"
+    },
+    {
+      "dataset": "synthetic",
+      "week": 16,
+      "head": "risk_gpa",
+      "kind": "risk",
+      "metric": "pr_auc",
+      "c1_cal_baseline": 0.9466774456577393,
+      "c1_cal_wide": 0.9495601214376108,
+      "delta": 0.0028826757798715574,
+      "within_margin": true,
+      "params_baseline": {
+        "n_estimators": 150,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "min_child_samples": 40
+      },
+      "params_wide": {
+        "n_estimators": 100,
+        "num_leaves": 3,
+        "learning_rate": 0.1,
+        "min_child_samples": 80
+      },
+      "selected_baseline": "B1",
+      "selected_wide": "B1"
+    }
+  ],
+  "timing": {
+    "oulad": {
+      "baseline_s": 1053.2,
+      "wide_s": 624.3
+    },
+    "kuleuven": {
+      "baseline_s": 97.4,
+      "wide_s": 73.6
+    },
+    "sed": {
+      "baseline_s": 1686.1,
+      "wide_s": 875.6
+    },
+    "synthetic": {
+      "baseline_s": 314.0,
+      "wide_s": 347.3
+    }
+  },
+  "decision": {
+    "mean_delta_relative": 0.0007015298838748618,
+    "share_improved": 0.4,
+    "worse_than_margin": [
+      "kuleuven W4 letter",
+      "kuleuven W16 letter"
+    ],
+    "max_time_ratio": 0.7556468172484598,
+    "keep": false
+  },
+  "development_test": [
+    {
+      "dataset": "oulad",
+      "week": 0,
+      "head": "risk_fw",
+      "pr_auc_b": 0.5756612681492997,
+      "pr_auc_v": 0.5756612681492997,
+      "roc_auc_b": 0.6252596849196633,
+      "roc_auc_v": 0.6252596849196633,
+      "brier_b": 0.23953794096168993,
+      "brier_v": 0.23953794096168993,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 0,
+      "head": "score_proxy",
+      "mae_b": 20.292857039367554,
+      "mae_v": 20.292857039367554,
+      "mae_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 4,
+      "head": "risk_fw",
+      "pr_auc_b": 0.6776127269244604,
+      "pr_auc_v": 0.675657120473087,
+      "roc_auc_b": 0.7502487727402902,
+      "roc_auc_v": 0.7482359444712577,
+      "brier_b": 0.19619911563535092,
+      "brier_v": 0.19696606865629337,
+      "pr_auc_diff_ci": [
+        -0.003646859522511059,
+        -0.00016783703374413636
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 4,
+      "head": "score_proxy",
+      "mae_b": 17.616215129946216,
+      "mae_v": 17.616215129946216,
+      "mae_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 8,
+      "head": "risk_fw",
+      "pr_auc_b": 0.7423539001345881,
+      "pr_auc_v": 0.7406052543637545,
+      "roc_auc_b": 0.7965147374992856,
+      "roc_auc_v": 0.7957614576143014,
+      "brier_b": 0.17122439109400492,
+      "brier_v": 0.17158703094493077,
+      "pr_auc_diff_ci": [
+        -0.0031399039615665368,
+        -0.00048737886241706003
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 8,
+      "head": "score_proxy",
+      "mae_b": 13.648494528834442,
+      "mae_v": 14.021487947025248,
+      "mae_diff_ci": [
+        0.29270209499572386,
+        0.4436416849866714
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 12,
+      "head": "risk_fw",
+      "pr_auc_b": 0.7680046708776346,
+      "pr_auc_v": 0.768185000065278,
+      "roc_auc_b": 0.8243396188942723,
+      "roc_auc_v": 0.824593201751199,
+      "brier_b": 0.1544783324582134,
+      "brier_v": 0.15444714670692655,
+      "pr_auc_diff_ci": [
+        -0.0009309217722872132,
+        0.0012614853526661859
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 12,
+      "head": "score_proxy",
+      "mae_b": 10.365069176027298,
+      "mae_v": 10.365069176027298,
+      "mae_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 16,
+      "head": "risk_fw",
+      "pr_auc_b": 0.7660680177279483,
+      "pr_auc_v": 0.7690200388484678,
+      "roc_auc_b": 0.8471075520591244,
+      "roc_auc_v": 0.8471006524821046,
+      "brier_b": 0.1441320994997742,
+      "brier_v": 0.1438635647131539,
+      "pr_auc_diff_ci": [
+        0.0014579840792649013,
+        0.004572431676467892
+      ]
+    },
+    {
+      "dataset": "oulad",
+      "week": 16,
+      "head": "score_proxy",
+      "mae_b": 9.501621227434438,
+      "mae_v": 9.501621227434438,
+      "mae_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 0,
+      "head": "risk_fw",
+      "pr_auc_b": 0.455325232308792,
+      "pr_auc_v": 0.455325232308792,
+      "roc_auc_b": 0.5,
+      "roc_auc_v": 0.5,
+      "brier_b": 0.2502780053911187,
+      "brier_v": 0.2502780053911187,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 4,
+      "head": "risk_fw",
+      "pr_auc_b": 0.633613946510378,
+      "pr_auc_v": 0.6370048016068666,
+      "roc_auc_b": 0.6814443524229802,
+      "roc_auc_v": 0.6829524056745655,
+      "brier_b": 0.23814837528103078,
+      "brier_v": 0.24369535714736665,
+      "pr_auc_diff_ci": [
+        -0.002885194255106216,
+        0.009800608325723534
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 8,
+      "head": "risk_fw",
+      "pr_auc_b": 0.6587966265571614,
+      "pr_auc_v": 0.6631918648355744,
+      "roc_auc_b": 0.7020152700692632,
+      "roc_auc_v": 0.6990146149313755,
+      "brier_b": 0.22317485424107525,
+      "brier_v": 0.22062565353458646,
+      "pr_auc_diff_ci": [
+        -0.004063012732195761,
+        0.012453637221887123
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 12,
+      "head": "risk_fw",
+      "pr_auc_b": 0.7158520420154965,
+      "pr_auc_v": 0.7158520420154965,
+      "roc_auc_b": 0.7527493129292905,
+      "roc_auc_v": 0.7527493129292905,
+      "brier_b": 0.20159500752758983,
+      "brier_v": 0.20159500752758983,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "kuleuven",
+      "week": 16,
+      "head": "risk_fw",
+      "pr_auc_b": 0.7336573455930462,
+      "pr_auc_v": 0.7372449593533151,
+      "roc_auc_b": 0.752980053317511,
+      "roc_auc_v": 0.7558519470780438,
+      "brier_b": 0.19843903276546715,
+      "brier_v": 0.1968878632007308,
+      "pr_auc_diff_ci": [
+        -0.002459775247182641,
+        0.010110349633485843
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 0,
+      "head": "risk_fw",
+      "pr_auc_b": 0.032363954204375725,
+      "pr_auc_v": 0.032363954204375725,
+      "roc_auc_b": 0.7530987736874508,
+      "roc_auc_v": 0.7530987736874508,
+      "brier_b": 0.01030968296925596,
+      "brier_v": 0.01030968296925596,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 0,
+      "head": "score_proxy",
+      "mae_b": 8.589370563218832,
+      "mae_v": 8.589370563218832,
+      "mae_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "head": "risk_fw",
+      "pr_auc_b": 0.059738547050574166,
+      "pr_auc_v": 0.059738547050574166,
+      "roc_auc_b": 0.7847571088127774,
+      "roc_auc_v": 0.7847571088127774,
+      "brier_b": 0.010199049657129415,
+      "brier_v": 0.010199049657129415,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "head": "score_proxy",
+      "mae_b": 8.409604893710373,
+      "mae_v": 8.600296676597177,
+      "mae_diff_ci": [
+        0.1441719976239757,
+        0.2349158475407632
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "head": "risk_fw",
+      "pr_auc_b": 0.10839333584919097,
+      "pr_auc_v": 0.10839333584919097,
+      "roc_auc_b": 0.8211987404005621,
+      "roc_auc_v": 0.8211987404005621,
+      "brier_b": 0.010063699209123991,
+      "brier_v": 0.010063699209123991,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "head": "score_proxy",
+      "mae_b": 8.588914583019665,
+      "mae_v": 8.588914583019665,
+      "mae_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "head": "risk_fw",
+      "pr_auc_b": 0.16436415638448854,
+      "pr_auc_v": 0.16436415638448854,
+      "roc_auc_b": 0.8287692982947098,
+      "roc_auc_v": 0.8287692982947098,
+      "brier_b": 0.009756589876906452,
+      "brier_v": 0.009756589876906452,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "head": "score_proxy",
+      "mae_b": 8.535137291528045,
+      "mae_v": 8.617211957493385,
+      "mae_diff_ci": [
+        0.04115776706507286,
+        0.12767543320429817
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "head": "risk_fw",
+      "pr_auc_b": 0.2290335165193449,
+      "pr_auc_v": 0.2290335165193449,
+      "roc_auc_b": 0.8299143083544199,
+      "roc_auc_v": 0.8299143083544199,
+      "brier_b": 0.009361580323340227,
+      "brier_v": 0.009361580323340227,
+      "pr_auc_diff_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "head": "score_proxy",
+      "mae_b": 8.441828780247898,
+      "mae_v": 8.612347631602576,
+      "mae_diff_ci": [
+        0.1280119436246474,
+        0.21731691570522252
+      ]
+    }
+  ]
+}

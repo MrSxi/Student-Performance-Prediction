@@ -1,0 +1,14 @@
+# Raw and derived data are never committed (licence terms, student privacy).
+# Only the latest trained model per dataset (artifacts/) is committed.
+data/raw/
+data/processed/
+config/settings.json
+config/audit_log.jsonl
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+desktop.ini
+*.egg-info/
+data/advisor/

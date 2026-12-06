@@ -1,0 +1,1653 @@
+{
+  "dataset_id": "kuleuven",
+  "dataset_version": "Zenodo 17087849 v1",
+  "mode": "public",
+  "is_synthetic": false,
+  "provenance": "KU Leuven (Belgium) first-year Accountancy and Global Economics, 2018-19 to 2020-21, blended learning.",
+  "licence": "Dataset CC BY 4.0 (Zenodo); article CC BY-NC-ND 4.0. Raw data are not redistributed.",
+  "artifact_version": "kuleuven-20261028T055813Z",
+  "created_at": "2026-10-28T05:58:13+00:00",
+  "code_version": "0.1.0",
+  "schema_version": "1.0",
+  "gbdt_backend": "lightgbm",
+  "seed": 42,
+  "python": "3.14.4",
+  "split": {
+    "train": [
+      "1819-S1",
+      "1819-S2"
+    ],
+    "calibration": [
+      "1920-S1",
+      "1920-S2"
+    ],
+    "test": [
+      "2021-S1",
+      "2021-S2"
+    ],
+    "unit": "term",
+    "description": "train terms 1819-S1, 1819-S2; calibration/selection term(s) 1920-S1, 1920-S2; held-out test term(s) 2021-S1, 2021-S2"
+  },
+  "test_term_status": "development",
+  "test_term_note": "DEVELOPMENT TEST: the held-out test term was inspected while the method was being built (design changes were made after looking at test-term behaviour), so these test metrics are optimistic. A confirmatory result needs a frozen method scored once on data nobody has inspected.",
+  "targets": {
+    "term_gpa": {
+      "supported": false,
+      "kind": "unsupported",
+      "definition": "",
+      "reason": "KU Leuven data contain binned course exam grades only; no GPA."
+    },
+    "letter": {
+      "supported": true,
+      "kind": "proxy",
+      "definition": "PROXY: first-attempt exam grade bin, Fail(0-6) < Able to Push(7-9) < Borderline(10-12) < Pass(13-15) < Excellent(16-20), among students who sat the exam.",
+      "reason": ""
+    },
+    "risk_fw": {
+      "supported": true,
+      "kind": "proxy",
+      "definition": "Not passing the course at the first exam attempt (grade below 10/20 or absent). No withdrawal records exist in this dataset.",
+      "reason": ""
+    },
+    "risk_gpa": {
+      "supported": false,
+      "kind": "unsupported",
+      "definition": "",
+      "reason": "No GPA in this dataset."
+    },
+    "score_proxy": {
+      "supported": false,
+      "kind": "unsupported",
+      "definition": "",
+      "reason": "Exam grades are released only as bins."
+    }
+  },
+  "outcome_scale": {
+    "labels": [
+      "Fail",
+      "Able to Push",
+      "Borderline",
+      "Pass",
+      "Excellent"
+    ],
+    "failing_labels": [
+      "Fail",
+      "Able to Push"
+    ],
+    "kind": "proxy",
+    "name": "KU Leuven first-attempt grade bin (proxy)",
+    "description": "Ordered exam grade bins on the Belgian 0-20 scale; pass = 10.",
+    "points": null,
+    "absent_fail_labels": [
+      "X"
+    ]
+  },
+  "calendar": {
+    "teaching_weeks": 15,
+    "final_exam_week": 16,
+    "checkpoints": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ],
+    "withdrawal_deadline_week": 8,
+    "withdrawal_deadline_status": "user_reported_unconfirmed",
+    "withdrawal_deadline_source": "User note, 8 Oct 2026: AURAK withdrawal period ends right after week 8 ends. Confirm with the Registrar.",
+    "week0_include_preterm_activity": false,
+    "score_release_lag_days": 7.0,
+    "score_release_lag_status": "provisional",
+    "status": "legacy_unconfirmed",
+    "source": "AURAK example syllabus, Fall 2018: 15 teaching weeks, final exam in week 16 (W17)"
+  },
+  "dataset_calendar_note": "Weeks are counted from each course's official start date (course_info.json). Global Economics spans 15 calendar weeks including the Easter break; Accountancy exams start in week 14, Global Economics exams in week 16. Feature cut-offs stop the day before each course's exam period, so the Accountancy week-16 checkpoint uses data up to the end of week 13.",
+  "dataset_withdrawal_deadline_week": null,
+  "has_withdrawals": false,
+  "score_release_lag_days": {},
+  "monotone_constraints": true,
+  "grading_scale": {
+    "name": "AURAK example scale",
+    "source": "AURAK Undergraduate Syllabus Example, Fall 2018 (W17)",
+    "status": "legacy_unconfirmed",
+    "failing_letters": [
+      "F"
+    ],
+    "bands": [
+      {
+        "letter": "A",
+        "min_pct": 95.0,
+        "max_pct": 100.0,
+        "points": 4.0
+      },
+      {
+        "letter": "A-",
+        "min_pct": 90.0,
+        "max_pct": 94.99,
+        "points": 3.7
+      },
+      {
+        "letter": "B+",
+        "min_pct": 86.0,
+        "max_pct": 89.99,
+        "points": 3.3
+      },
+      {
+        "letter": "B",
+        "min_pct": 83.0,
+        "max_pct": 85.99,
+        "points": 3.0
+      },
+      {
+        "letter": "B-",
+        "min_pct": 80.0,
+        "max_pct": 82.99,
+        "points": 2.7
+      },
+      {
+        "letter": "C+",
+        "min_pct": 76.0,
+        "max_pct": 79.99,
+        "points": 2.3
+      },
+      {
+        "letter": "C",
+        "min_pct": 73.0,
+        "max_pct": 75.99,
+        "points": 2.0
+      },
+      {
+        "letter": "C-",
+        "min_pct": 70.0,
+        "max_pct": 72.99,
+        "points": 1.7
+      },
+      {
+        "letter": "D+",
+        "min_pct": 66.0,
+        "max_pct": 69.99,
+        "points": 1.3
+      },
+      {
+        "letter": "D",
+        "min_pct": 60.0,
+        "max_pct": 65.99,
+        "points": 1.0
+      },
+      {
+        "letter": "F",
+        "min_pct": 0.0,
+        "max_pct": 59.99,
+        "points": 0.0
+      }
+    ]
+  },
+  "risk_config_at_training": {
+    "primary_event": "fail_or_withdraw",
+    "secondary_event_enabled": true,
+    "gpa_threshold": 2.0,
+    "advisor_capacity_mode": "fraction",
+    "advisor_capacity_fraction": 0.1,
+    "advisor_capacity_count": 50,
+    "elevated_threshold": 0.25,
+    "tiers_status": "provisional",
+    "tiers_note": "Advisor capacity is unknown; these thresholds are placeholders to be set by the advising team."
+  },
+  "notes": [
+    "1819: 4 duplicate course participation rows (merged LMS pages) dropped.",
+    "1819: 1 rows where the first-attempt grade bin and PASSED_FIRST_ATTEMPT disagree; the grade bin is used.",
+    "1819: 609 USER_IDs occur in both courses; their first-attempt fail flags correlate at r = -0.005, so IDs are treated as separate students in each course (no cross-course prior).",
+    "1920: 6 duplicate course participation rows (merged LMS pages) dropped.",
+    "1920: 524 USER_IDs occur in both courses; their first-attempt fail flags correlate at r = 0.056, so IDs are treated as separate students in each course (no cross-course prior).",
+    "2021: 2 duplicate course participation rows (merged LMS pages) dropped.",
+    "2021: 510 USER_IDs occur in both courses; their first-attempt fail flags correlate at r = 0.024, so IDs are treated as separate students in each course (no cross-course prior).",
+    "36339 weekly activity rows from users without a participation record were dropped.",
+    "External check only: KU Leuven outcomes are binned exam grades, not AURAK GPA or letter grades.",
+    "2020-21 was taught online during COVID-19 (deliberate distribution-shift test)."
+  ],
+  "checkpoints": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "heads": {
+    "risk_fw_w0": {
+      "target": "risk_fw",
+      "checkpoint": 0,
+      "selected_model": "B0",
+      "selection_reason": "No model showed skill on the calibration term (none beat chance or a constant prediction); the B0 baseline is shown but flagged as having no demonstrated skill, and individual predictions are withheld.",
+      "no_skill": true,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.0,
+          0.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "not calibrated: no positive relation between scores and outcomes on the calibration term (Platt slope -1.84)",
+          "C1": "not calibrated: no positive relation between scores and outcomes on the calibration term (Platt slope -0.06)",
+          "RF": "not calibrated: no positive relation between scores and outcomes on the calibration term (Platt slope -0.05)"
+        },
+        "n_train": 1495,
+        "n_calibration": 1386,
+        "train_event_rate": 0.5030100334448161,
+        "b0_driver": "course_hist_event_rate",
+        "b1_C": 0.03,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w0": {
+      "target": "letter",
+      "checkpoint": 0,
+      "selected_model": "B0",
+      "selection_reason": "No model showed skill on the calibration term (none beat chance or a constant prediction); the B0 baseline is shown but flagged as having no demonstrated skill, and individual predictions are withheld.",
+      "no_skill": true,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.0,
+          0.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          460,
+          276,
+          340,
+          252,
+          151
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 1479,
+        "n_calibration": 1377,
+        "b1_l2": 30.0,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "temperature 1.77 (calibration log loss 1.598 -> 1.584)",
+          "C1": "temperature 2.07 (calibration log loss 1.610 -> 1.585)"
+        },
+        "temperatures": {
+          "B1": 1.7725158987054142,
+          "C1": 2.0678979603030085
+        }
+      }
+    },
+    "risk_fw_w4": {
+      "target": "risk_fw",
+      "checkpoint": 4,
+      "selected_model": "E1",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) did not beat E1 by the margin on pr_auc; e1 (the average of the calibrated B1 and C1 probabilities) beat B1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E1: C1 did not beat the simpler qualifying models by the margin on pr_auc; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.2028985507246377,
+          0.2545454545454545
+        ],
+        "lms_total": [
+          0.0,
+          584.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          442.0
+        ],
+        "lms_per_week": [
+          0.0,
+          146.0
+        ],
+        "lms_trend": [
+          0.0,
+          2.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          25.0
+        ],
+        "lms_total_pct": [
+          0.02557200538358008,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.027925531914893616,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          446.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          48.0
+        ],
+        "lms_main_page": [
+          0.0,
+          119.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          14.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          18.0
+        ],
+        "lms_other": [
+          0.0,
+          64.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          2.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "isotonic (14 levels)",
+          "C1": "isotonic (15 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (21 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 1495,
+        "n_calibration": 1386,
+        "train_event_rate": 0.5030100334448161,
+        "b0_driver": "course_hist_event_rate",
+        "b1_C": 3.0,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w4": {
+      "target": "letter",
+      "checkpoint": 4,
+      "selected_model": "B1",
+      "selection_reason": "C1 did not beat the simpler qualifying models by the margin on qwk; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.2028985507246377,
+          0.2545454545454545
+        ],
+        "lms_total": [
+          0.0,
+          584.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          442.0
+        ],
+        "lms_per_week": [
+          0.0,
+          146.0
+        ],
+        "lms_trend": [
+          0.0,
+          2.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          25.0
+        ],
+        "lms_total_pct": [
+          0.02557200538358008,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.027925531914893616,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          446.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          48.0
+        ],
+        "lms_main_page": [
+          0.0,
+          119.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          14.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          18.0
+        ],
+        "lms_other": [
+          0.0,
+          64.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          2.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          460,
+          276,
+          340,
+          252,
+          151
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 1479,
+        "n_calibration": 1377,
+        "b1_l2": 0.3,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "temperature 0.96 (calibration log loss 1.533 -> 1.533)",
+          "C1": "temperature 3.06 (calibration log loss 1.628 -> 1.583)"
+        },
+        "temperatures": {
+          "B1": 0.9618412621889616,
+          "C1": 3.0607282564989586
+        }
+      }
+    },
+    "risk_fw_w8": {
+      "target": "risk_fw",
+      "checkpoint": 8,
+      "selected_model": "E2",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) beat E1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E2: E1 (the average of the calibrated B1 and C1 probabilities) beat B1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E1: C1 did not beat the simpler qualifying models by the margin on pr_auc; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.4057971014492754,
+          0.509090909090909
+        ],
+        "lms_total": [
+          0.0,
+          1458.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          624.0
+        ],
+        "lms_per_week": [
+          0.0,
+          182.25
+        ],
+        "lms_trend": [
+          0.0,
+          4.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          49.0
+        ],
+        "lms_total_pct": [
+          0.017496635262449527,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.03723404255319149,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          1234.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          114.0
+        ],
+        "lms_main_page": [
+          0.0,
+          197.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          21.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          25.0
+        ],
+        "lms_other": [
+          0.0,
+          72.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          6.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "isotonic (16 levels)",
+          "C1": "isotonic (20 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (20 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 1495,
+        "n_calibration": 1386,
+        "train_event_rate": 0.5030100334448161,
+        "b0_driver": "course_hist_event_rate",
+        "b1_C": 3.0,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w8": {
+      "target": "letter",
+      "checkpoint": 8,
+      "selected_model": "B1",
+      "selection_reason": "C1 did not beat the simpler qualifying models by the margin on qwk; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.4057971014492754,
+          0.509090909090909
+        ],
+        "lms_total": [
+          0.0,
+          1458.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          624.0
+        ],
+        "lms_per_week": [
+          0.0,
+          182.25
+        ],
+        "lms_trend": [
+          0.0,
+          4.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          49.0
+        ],
+        "lms_total_pct": [
+          0.017496635262449527,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.03723404255319149,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          1234.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          114.0
+        ],
+        "lms_main_page": [
+          0.0,
+          197.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          21.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          25.0
+        ],
+        "lms_other": [
+          0.0,
+          72.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          6.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          460,
+          276,
+          340,
+          252,
+          151
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 1479,
+        "n_calibration": 1377,
+        "b1_l2": 0.3,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "temperature 1.71 (calibration log loss 1.578 -> 1.555)",
+          "C1": "temperature 3.44 (calibration log loss 1.634 -> 1.586)"
+        },
+        "temperatures": {
+          "B1": 1.7101186299360582,
+          "C1": 3.4399568543633956
+        }
+      }
+    },
+    "risk_fw_w12": {
+      "target": "risk_fw",
+      "checkpoint": 12,
+      "selected_model": "E1",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) did not beat E1 by the margin on pr_auc; e1 (the average of the calibrated B1 and C1 probabilities) beat B1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E1: C1 did not beat the simpler qualifying models by the margin on pr_auc; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.6086956521739131,
+          0.7636363636363637
+        ],
+        "lms_total": [
+          0.0,
+          2296.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          590.0
+        ],
+        "lms_per_week": [
+          0.0,
+          191.33333333333334
+        ],
+        "lms_trend": [
+          0.0,
+          6.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          68.0
+        ],
+        "lms_total_pct": [
+          0.016823687752355317,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.05851063829787234,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          1966.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          223.0
+        ],
+        "lms_main_page": [
+          0.0,
+          316.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          45.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          37.0
+        ],
+        "lms_other": [
+          0.0,
+          84.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          8.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "isotonic (20 levels)",
+          "C1": "isotonic (23 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (23 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 1495,
+        "n_calibration": 1386,
+        "train_event_rate": 0.5030100334448161,
+        "b0_driver": "course_hist_event_rate",
+        "b1_C": 3.0,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w12": {
+      "target": "letter",
+      "checkpoint": 12,
+      "selected_model": "B1",
+      "selection_reason": "C1 did not beat the simpler qualifying models by the margin on qwk; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.6086956521739131,
+          0.7636363636363637
+        ],
+        "lms_total": [
+          0.0,
+          2296.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          590.0
+        ],
+        "lms_per_week": [
+          0.0,
+          191.33333333333334
+        ],
+        "lms_trend": [
+          0.0,
+          6.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          68.0
+        ],
+        "lms_total_pct": [
+          0.016823687752355317,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.05851063829787234,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          1966.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          223.0
+        ],
+        "lms_main_page": [
+          0.0,
+          316.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          45.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          37.0
+        ],
+        "lms_other": [
+          0.0,
+          84.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          8.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          460,
+          276,
+          340,
+          252,
+          151
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 1479,
+        "n_calibration": 1377,
+        "b1_l2": 3.0,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "temperature 0.90 (calibration log loss 1.478 -> 1.477)",
+          "C1": "temperature 1.75 (calibration log loss 1.585 -> 1.541)"
+        },
+        "temperatures": {
+          "B1": 0.9040247061552233,
+          "C1": 1.75315524105097
+        }
+      }
+    },
+    "risk_fw_w16": {
+      "target": "risk_fw",
+      "checkpoint": 16,
+      "selected_model": "E2",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) beat E1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E2: E1 (the average of the calibrated B1 and C1 probabilities) beat B1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E1: C1 did not beat the simpler qualifying models by the margin on pr_auc; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.7608695652173914,
+          0.8272727272727273
+        ],
+        "lms_total": [
+          0.0,
+          2437.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1041.0
+        ],
+        "lms_per_week": [
+          0.0,
+          187.46153846153845
+        ],
+        "lms_trend": [
+          0.0,
+          7.5
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          74.0
+        ],
+        "lms_total_pct": [
+          0.014131897711978465,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.061835106382978726,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          2101.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          373.0
+        ],
+        "lms_main_page": [
+          0.0,
+          327.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          46.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          39.0
+        ],
+        "lms_other": [
+          0.0,
+          84.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          26.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "isotonic (20 levels)",
+          "C1": "isotonic (22 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (22 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 1495,
+        "n_calibration": 1386,
+        "train_event_rate": 0.5030100334448161,
+        "b0_driver": "course_hist_event_rate",
+        "b1_C": 3.0,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w16": {
+      "target": "letter",
+      "checkpoint": 16,
+      "selected_model": "B1",
+      "selection_reason": "C1 did not beat the simpler qualifying models by the margin on qwk; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "course_hist_event_rate",
+        "course_hist_grade_frac",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_material",
+        "lms_forum_view",
+        "lms_main_page",
+        "lms_assessment_page",
+        "lms_grades_page",
+        "lms_other",
+        "lms_forum_post"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "course_hist_event_rate": [
+          0.46542553191489355,
+          0.46542553191489355
+        ],
+        "course_hist_grade_frac": [
+          0.4220430107526882,
+          0.4220430107526882
+        ],
+        "term_load": [
+          1.0,
+          1.0
+        ],
+        "registration_day": [
+          -1.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.7608695652173914,
+          0.8272727272727273
+        ],
+        "lms_total": [
+          0.0,
+          2437.0
+        ],
+        "lms_preterm": [
+          0.0,
+          0.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1041.0
+        ],
+        "lms_per_week": [
+          0.0,
+          187.46153846153845
+        ],
+        "lms_trend": [
+          0.0,
+          7.5
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          74.0
+        ],
+        "lms_total_pct": [
+          0.014131897711978465,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.061835106382978726,
+          1.0
+        ],
+        "lms_material": [
+          0.0,
+          2101.0
+        ],
+        "lms_forum_view": [
+          0.0,
+          373.0
+        ],
+        "lms_main_page": [
+          0.0,
+          327.0
+        ],
+        "lms_assessment_page": [
+          0.0,
+          46.0
+        ],
+        "lms_grades_page": [
+          0.0,
+          39.0
+        ],
+        "lms_other": [
+          0.0,
+          84.0
+        ],
+        "lms_forum_post": [
+          0.0,
+          26.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "ACC",
+          "GE"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          460,
+          276,
+          340,
+          252,
+          151
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 1479,
+        "n_calibration": 1377,
+        "b1_l2": 0.3,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {},
+        "calibration_checks": {
+          "B1": "temperature 1.08 (calibration log loss 1.488 -> 1.487)",
+          "C1": "temperature 2.62 (calibration log loss 1.606 -> 1.557)"
+        },
+        "temperatures": {
+          "B1": 1.075825689636967,
+          "C1": 2.6156128494490867
+        }
+      }
+    }
+  },
+  "label_definitions": {
+    "risk_fw": "Not passing the course at the first exam attempt (grade below 10/20 or absent). No withdrawal records exist in this dataset.",
+    "risk_gpa": "not supported",
+    "letter": "PROXY: first-attempt exam grade bin, Fail(0-6) < Able to Push(7-9) < Borderline(10-12) < Pass(13-15) < Excellent(16-20), among students who sat the exam.",
+    "term_gpa": "",
+    "score_proxy": ""
+  },
+  "grade_summary_rule": {
+    "rule": "argmax",
+    "calibration_mean_qwk": {
+      "argmax": 0.25964156664185056,
+      "median": 0.18209489747242555,
+      "expected": 0.13397651885721273
+    },
+    "description": "How one predicted grade is taken from the grade probabilities (argmax = most likely; median; expected = rounded probability-weighted mean). Chosen on the calibration term."
+  },
+  "training_seconds": 104.4
+}

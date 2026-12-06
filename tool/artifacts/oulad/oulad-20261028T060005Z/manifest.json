@@ -1,0 +1,3386 @@
+{
+  "dataset_id": "oulad",
+  "dataset_version": "OULAD 2017 release (UCI id 349)",
+  "mode": "public",
+  "is_synthetic": false,
+  "provenance": "Open University (UK) Learning Analytics Dataset, 2013-2014 presentations, distance learning.",
+  "licence": "CC BY 4.0 (Kuzilek, Hlosta & Zdrahal 2017). Raw data stay in data/raw and are not redistributed.",
+  "artifact_version": "oulad-20261028T060005Z",
+  "created_at": "2026-10-28T06:00:05+00:00",
+  "code_version": "0.1.0",
+  "schema_version": "1.0",
+  "gbdt_backend": "lightgbm",
+  "seed": 42,
+  "python": "3.14.4",
+  "split": {
+    "train": [
+      "2013B",
+      "2013J"
+    ],
+    "calibration": [
+      "2014B"
+    ],
+    "test": [
+      "2014J"
+    ],
+    "unit": "term",
+    "description": "train terms 2013B, 2013J; calibration/selection term(s) 2014B; held-out test term(s) 2014J"
+  },
+  "test_term_status": "development",
+  "test_term_note": "DEVELOPMENT TEST: the held-out test term was inspected while the method was being built (design changes were made after looking at test-term behaviour), so these test metrics are optimistic. A confirmatory result needs a frozen method scored once on data nobody has inspected.",
+  "targets": {
+    "term_gpa": {
+      "supported": false,
+      "kind": "unsupported",
+      "definition": "",
+      "reason": "OULAD has no GPA or grade points; not supported by this dataset."
+    },
+    "letter": {
+      "supported": true,
+      "kind": "proxy",
+      "definition": "PROXY: OULAD final_result on the ordered scale Fail < Pass < Distinction, conditional on the student not withdrawing. Not a letter grade.",
+      "reason": ""
+    },
+    "risk_fw": {
+      "supported": true,
+      "kind": "true",
+      "definition": "final_result Fail, or Withdrawn with an unregistration date after the checkpoint cut-off.",
+      "reason": ""
+    },
+    "risk_gpa": {
+      "supported": false,
+      "kind": "unsupported",
+      "definition": "",
+      "reason": "OULAD has no GPA; not supported by this dataset."
+    },
+    "score_proxy": {
+      "supported": true,
+      "kind": "proxy",
+      "definition": "PROXY: final weighted coursework score (TMA/CMA, 0-100, unsubmitted = 0). Not a GPA and excludes the exam.",
+      "reason": ""
+    }
+  },
+  "outcome_scale": {
+    "labels": [
+      "Fail",
+      "Pass",
+      "Distinction"
+    ],
+    "failing_labels": [
+      "Fail"
+    ],
+    "kind": "proxy",
+    "name": "OULAD final result (proxy)",
+    "description": "Fail < Pass < Distinction; Withdrawn handled as a separate event.",
+    "points": null,
+    "absent_fail_labels": []
+  },
+  "calendar": {
+    "teaching_weeks": 15,
+    "final_exam_week": 16,
+    "checkpoints": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ],
+    "withdrawal_deadline_week": 8,
+    "withdrawal_deadline_status": "user_reported_unconfirmed",
+    "withdrawal_deadline_source": "User note, 8 Oct 2026: AURAK withdrawal period ends right after week 8 ends. Confirm with the Registrar.",
+    "week0_include_preterm_activity": false,
+    "score_release_lag_days": 7.0,
+    "score_release_lag_status": "provisional",
+    "status": "legacy_unconfirmed",
+    "source": "AURAK example syllabus, Fall 2018: 15 teaching weeks, final exam in week 16 (W17)"
+  },
+  "dataset_calendar_note": "OU presentations run about 9 months (234-269 days). Checkpoint weeks are absolute weeks from the presentation start, so W16 covers roughly the first 40% of a presentation. Tutor-marked (TMA) scores become visible 14 days after submission (assumed marking turnaround); computer-marked (CMA) scores immediately.",
+  "dataset_withdrawal_deadline_week": null,
+  "has_withdrawals": true,
+  "score_release_lag_days": {
+    "CMA": 0.0,
+    "TMA": 14.0
+  },
+  "monotone_constraints": true,
+  "grading_scale": {
+    "name": "AURAK example scale",
+    "source": "AURAK Undergraduate Syllabus Example, Fall 2018 (W17)",
+    "status": "legacy_unconfirmed",
+    "failing_letters": [
+      "F"
+    ],
+    "bands": [
+      {
+        "letter": "A",
+        "min_pct": 95.0,
+        "max_pct": 100.0,
+        "points": 4.0
+      },
+      {
+        "letter": "A-",
+        "min_pct": 90.0,
+        "max_pct": 94.99,
+        "points": 3.7
+      },
+      {
+        "letter": "B+",
+        "min_pct": 86.0,
+        "max_pct": 89.99,
+        "points": 3.3
+      },
+      {
+        "letter": "B",
+        "min_pct": 83.0,
+        "max_pct": 85.99,
+        "points": 3.0
+      },
+      {
+        "letter": "B-",
+        "min_pct": 80.0,
+        "max_pct": 82.99,
+        "points": 2.7
+      },
+      {
+        "letter": "C+",
+        "min_pct": 76.0,
+        "max_pct": 79.99,
+        "points": 2.3
+      },
+      {
+        "letter": "C",
+        "min_pct": 73.0,
+        "max_pct": 75.99,
+        "points": 2.0
+      },
+      {
+        "letter": "C-",
+        "min_pct": 70.0,
+        "max_pct": 72.99,
+        "points": 1.7
+      },
+      {
+        "letter": "D+",
+        "min_pct": 66.0,
+        "max_pct": 69.99,
+        "points": 1.3
+      },
+      {
+        "letter": "D",
+        "min_pct": 60.0,
+        "max_pct": 65.99,
+        "points": 1.0
+      },
+      {
+        "letter": "F",
+        "min_pct": 0.0,
+        "max_pct": 59.99,
+        "points": 0.0
+      }
+    ]
+  },
+  "risk_config_at_training": {
+    "primary_event": "fail_or_withdraw",
+    "secondary_event_enabled": true,
+    "gpa_threshold": 2.0,
+    "advisor_capacity_mode": "fraction",
+    "advisor_capacity_fraction": 0.1,
+    "advisor_capacity_count": 50,
+    "elevated_threshold": 0.25,
+    "tiers_status": "provisional",
+    "tiers_note": "Advisor capacity is unknown; these thresholds are placeholders to be set by the advising team."
+  },
+  "notes": [
+    "Dropped 45 enrollments with no registration date (cannot place them at a checkpoint).",
+    "Dropped 93 'Withdrawn' enrollments with no unregistration date (withdrawal timing unknown).",
+    "Ignored unregistration dates on 9 enrollments whose final_result is not Withdrawn.",
+    "Coursework score proxy undefined (all coursework weight 0) for: GGG_2013J, GGG_2014B, GGG_2014J",
+    "11 assessment(s) without a date were placed at the end of the presentation (dataset documentation: final exams take place in the last week).",
+    "Public-data demonstration: OULAD outcomes are not AURAK GPA or letter grades."
+  ],
+  "checkpoints": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "heads": {
+    "risk_fw_w0": {
+      "target": "risk_fw",
+      "checkpoint": 0,
+      "selected_model": "B1",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) did not beat B1 by the margin on pr_auc; e1 (the average of the calibrated B1 and C1 probabilities) did not beat B1 by the margin on pr_auc; c1 did not beat the simpler qualifying models by the margin on pr_auc; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.0,
+          0.0
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.0
+        ],
+        "cw_n_due": [
+          0.0,
+          0.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          0.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          0.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {
+          "cw_n_missing": 1
+        },
+        "calibration_checks": {
+          "B1": "isotonic (27 levels)",
+          "C1": "isotonic (18 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (22 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 12486,
+        "n_calibration": 6951,
+        "train_event_rate": 0.47613326926157296,
+        "b0_driver": null,
+        "b1_C": 0.03,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w0": {
+      "target": "letter",
+      "checkpoint": 0,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on qwk.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.0,
+          0.0
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.0
+        ],
+        "cw_n_due": [
+          0.0,
+          0.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          0.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          0.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          3219,
+          5468,
+          1073
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 9760,
+        "n_calibration": 5156,
+        "b1_l2": 30.0,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {
+          "cw_n_missing": -1
+        },
+        "calibration_checks": {
+          "B1": "temperature 1.36 (calibration log loss 0.992 -> 0.980)",
+          "C1": "temperature 1.36 (calibration log loss 0.993 -> 0.981)"
+        },
+        "temperatures": {
+          "B1": 1.3569046732118437,
+          "C1": 1.3582132996052383
+        }
+      }
+    },
+    "score_proxy_w0": {
+      "target": "score_proxy",
+      "checkpoint": 0,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on mae.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          -1.0
+        ],
+        "elapsed_frac": [
+          0.0,
+          0.0
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.0
+        ],
+        "cw_n_due": [
+          0.0,
+          0.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          0.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          0.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF"
+        ]
+      },
+      "info": {
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": "not applied: the quantile objective does not support them",
+        "n_train": 8874,
+        "n_calibration": 4425,
+        "b1_alpha": 0.013657249480860301,
+        "b1_l1_ratio": 0.5,
+        "conformal_q": {
+          "B0": 39.959704212020824,
+          "B1": 41.16104673532368,
+          "C1_cqr": 2.7769321116888084
+        }
+      }
+    },
+    "risk_fw_w4": {
+      "target": "risk_fw",
+      "checkpoint": 4,
+      "selected_model": "E2",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) beat C1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E2: E1 (the average of the calibrated B1 and C1 probabilities) did not beat C1 by the margin on pr_auc; c1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on pr_auc.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          27.0
+        ],
+        "elapsed_frac": [
+          0.1044776119402985,
+          0.11666666666666667
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.125
+        ],
+        "cw_n_due": [
+          0.0,
+          2.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          2.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          1.0
+        ],
+        "cw_score_mean": [
+          3.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          3.0,
+          100.0
+        ],
+        "cw_score_last": [
+          3.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -35.0,
+          8.0
+        ],
+        "lms_total": [
+          0.0,
+          5928.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          3307.0
+        ],
+        "lms_per_week": [
+          0.0,
+          1482.0
+        ],
+        "lms_trend": [
+          0.0,
+          2.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          28.0
+        ],
+        "lms_total_pct": [
+          0.0027100271002710027,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.009485094850948509,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          1452.0
+        ],
+        "lms_resource": [
+          0.0,
+          218.0
+        ],
+        "lms_forumng": [
+          0.0,
+          3244.0
+        ],
+        "lms_quiz": [
+          0.0,
+          1168.0
+        ],
+        "lms_homepage": [
+          0.0,
+          4160.0
+        ],
+        "lms_subpage": [
+          0.0,
+          524.0
+        ],
+        "lms_url": [
+          0.0,
+          581.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          349.0
+        ],
+        "lms_other": [
+          0.0,
+          272.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {
+          "cw_n_missing": 1,
+          "cw_score_mean": -1,
+          "cw_score_on_due": -1,
+          "cw_score_min": -1,
+          "cw_score_last": -1
+        },
+        "calibration_checks": {
+          "B1": "isotonic (37 levels)",
+          "C1": "isotonic (40 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (38 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 11811,
+        "n_calibration": 6506,
+        "train_event_rate": 0.4440775548217763,
+        "b0_driver": null,
+        "b1_C": 3.0,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w4": {
+      "target": "letter",
+      "checkpoint": 4,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on qwk.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_last1w",
+        "lms_days_since_active",
+        "lms_inactive_weeks_end",
+        "lms_week_slope",
+        "lms_week_cv",
+        "lms_total_rel",
+        "lms_last1w_pct",
+        "cw_frac_late",
+        "cw_days_since_submit",
+        "cw_score_on_due_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          27.0
+        ],
+        "elapsed_frac": [
+          0.1044776119402985,
+          0.11666666666666667
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.125
+        ],
+        "cw_n_due": [
+          0.0,
+          2.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          2.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          1.0
+        ],
+        "cw_score_mean": [
+          3.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          3.0,
+          100.0
+        ],
+        "cw_score_last": [
+          3.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -35.0,
+          8.0
+        ],
+        "lms_total": [
+          0.0,
+          5928.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          3307.0
+        ],
+        "lms_per_week": [
+          0.0,
+          1482.0
+        ],
+        "lms_trend": [
+          0.0,
+          2.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          28.0
+        ],
+        "lms_total_pct": [
+          0.005420054200542005,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.009485094850948509,
+          1.0
+        ],
+        "lms_last1w": [
+          0.0,
+          1598.0
+        ],
+        "lms_days_since_active": [
+          0.0,
+          28.0
+        ],
+        "lms_inactive_weeks_end": [
+          0.0,
+          4.0
+        ],
+        "lms_week_slope": [
+          -1.158974358974359,
+          1.1772511848341232
+        ],
+        "lms_week_cv": [
+          0.019110994086122907,
+          1.7320508075688774
+        ],
+        "lms_total_rel": [
+          0.00234192037470726,
+          44.629629629629626
+        ],
+        "lms_last1w_pct": [
+          0.03728070175438596,
+          1.0
+        ],
+        "cw_frac_late": [
+          0.0,
+          1.0
+        ],
+        "cw_days_since_submit": [
+          0.0,
+          37.0
+        ],
+        "cw_score_on_due_pct": [
+          0.06535087719298245,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          1398.0
+        ],
+        "lms_resource": [
+          0.0,
+          218.0
+        ],
+        "lms_forumng": [
+          0.0,
+          3244.0
+        ],
+        "lms_quiz": [
+          0.0,
+          1168.0
+        ],
+        "lms_homepage": [
+          0.0,
+          4160.0
+        ],
+        "lms_subpage": [
+          0.0,
+          354.0
+        ],
+        "lms_url": [
+          0.0,
+          581.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          349.0
+        ],
+        "lms_other": [
+          0.0,
+          272.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          3236,
+          5491,
+          1075
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 9802,
+        "n_calibration": 5186,
+        "b1_l2": 0.3,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {
+          "cw_n_missing": -1,
+          "cw_score_mean": 1,
+          "cw_score_on_due": 1,
+          "cw_score_min": 1,
+          "cw_score_last": 1,
+          "lms_days_since_active": -1,
+          "lms_inactive_weeks_end": -1,
+          "cw_frac_late": -1,
+          "cw_score_on_due_pct": 1
+        },
+        "calibration_checks": {
+          "B1": "temperature 1.57 (calibration log loss 0.931 -> 0.895)",
+          "C1": "temperature 1.30 (calibration log loss 0.879 -> 0.866)"
+        },
+        "temperatures": {
+          "B1": 1.5692934589228578,
+          "C1": 1.3030667301603136
+        }
+      }
+    },
+    "score_proxy_w4": {
+      "target": "score_proxy",
+      "checkpoint": 4,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on mae.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          27.0
+        ],
+        "elapsed_frac": [
+          0.1044776119402985,
+          0.11666666666666667
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.125
+        ],
+        "cw_n_due": [
+          0.0,
+          2.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          2.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          1.0
+        ],
+        "cw_score_mean": [
+          3.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          3.0,
+          100.0
+        ],
+        "cw_score_last": [
+          3.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -35.0,
+          8.0
+        ],
+        "lms_total": [
+          0.0,
+          5928.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          3307.0
+        ],
+        "lms_per_week": [
+          0.0,
+          1482.0
+        ],
+        "lms_trend": [
+          0.0,
+          2.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          28.0
+        ],
+        "lms_total_pct": [
+          0.005420054200542005,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.009485094850948509,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          1398.0
+        ],
+        "lms_resource": [
+          0.0,
+          218.0
+        ],
+        "lms_forumng": [
+          0.0,
+          3244.0
+        ],
+        "lms_quiz": [
+          0.0,
+          1168.0
+        ],
+        "lms_homepage": [
+          0.0,
+          4160.0
+        ],
+        "lms_subpage": [
+          0.0,
+          354.0
+        ],
+        "lms_url": [
+          0.0,
+          581.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          349.0
+        ],
+        "lms_other": [
+          0.0,
+          272.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF"
+        ]
+      },
+      "info": {
+        "gbdt_params": {
+          "n_estimators": 300,
+          "num_leaves": 15,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": "not applied: the quantile objective does not support them",
+        "n_train": 8916,
+        "n_calibration": 4453,
+        "b1_alpha": 0.015918365316933702,
+        "b1_l1_ratio": 0.9,
+        "conformal_q": {
+          "B0": 35.29,
+          "B1": 30.644690736857974,
+          "C1_cqr": 3.247979682743672
+        }
+      }
+    },
+    "risk_fw_w8": {
+      "target": "risk_fw",
+      "checkpoint": 8,
+      "selected_model": "E1",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) did not beat E1 by the margin on pr_auc; e1 (the average of the calibrated B1 and C1 probabilities) beat B1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E1: C1 did not beat the simpler qualifying models by the margin on pr_auc; B1 beat B0 by the margin on pr_auc.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          49.0
+        ],
+        "elapsed_frac": [
+          0.208955223880597,
+          0.23333333333333334
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.3
+        ],
+        "cw_n_due": [
+          0.0,
+          4.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          4.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -55.0,
+          36.0
+        ],
+        "lms_total": [
+          0.0,
+          9350.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          7028.0
+        ],
+        "lms_per_week": [
+          0.0,
+          1168.75
+        ],
+        "lms_trend": [
+          0.0,
+          4.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          56.0
+        ],
+        "lms_total_pct": [
+          0.0027397260273972603,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.019178082191780823,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          4134.0
+        ],
+        "lms_resource": [
+          0.0,
+          335.0
+        ],
+        "lms_forumng": [
+          0.0,
+          5607.0
+        ],
+        "lms_quiz": [
+          0.0,
+          2140.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7032.0
+        ],
+        "lms_subpage": [
+          0.0,
+          632.0
+        ],
+        "lms_url": [
+          0.0,
+          1120.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          405.0
+        ],
+        "lms_other": [
+          0.0,
+          413.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {
+          "cw_n_missing": 1,
+          "cw_score_mean": -1,
+          "cw_score_on_due": -1,
+          "cw_score_min": -1,
+          "cw_score_last": -1
+        },
+        "calibration_checks": {
+          "B1": "isotonic (42 levels)",
+          "C1": "isotonic (38 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (47 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 11430,
+        "n_calibration": 6210,
+        "train_event_rate": 0.42537182852143485,
+        "b0_driver": "cw_score_on_due",
+        "b1_C": 0.3,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w8": {
+      "target": "letter",
+      "checkpoint": 8,
+      "selected_model": "B1",
+      "selection_reason": "C1 did not beat the simpler qualifying models by the margin on qwk; B0 did not qualify.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          49.0
+        ],
+        "elapsed_frac": [
+          0.208955223880597,
+          0.23333333333333334
+        ],
+        "cw_frac_assessed": [
+          0.0,
+          0.3
+        ],
+        "cw_n_due": [
+          0.0,
+          4.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          4.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -55.0,
+          36.0
+        ],
+        "lms_total": [
+          0.0,
+          9350.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          7028.0
+        ],
+        "lms_per_week": [
+          0.0,
+          1168.75
+        ],
+        "lms_trend": [
+          0.0,
+          4.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          56.0
+        ],
+        "lms_total_pct": [
+          0.0027397260273972603,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.019178082191780823,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          4134.0
+        ],
+        "lms_resource": [
+          0.0,
+          335.0
+        ],
+        "lms_forumng": [
+          0.0,
+          4756.0
+        ],
+        "lms_quiz": [
+          0.0,
+          2140.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7032.0
+        ],
+        "lms_subpage": [
+          0.0,
+          632.0
+        ],
+        "lms_url": [
+          0.0,
+          1120.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          405.0
+        ],
+        "lms_other": [
+          0.0,
+          413.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          3237,
+          5492,
+          1076
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 9805,
+        "n_calibration": 5187,
+        "b1_l2": 0.3,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {
+          "cw_n_missing": -1,
+          "cw_score_mean": 1,
+          "cw_score_on_due": 1,
+          "cw_score_min": 1,
+          "cw_score_last": 1
+        },
+        "calibration_checks": {
+          "B1": "temperature 1.21 (calibration log loss 0.790 -> 0.783)",
+          "C1": "temperature 1.15 (calibration log loss 0.784 -> 0.780)"
+        },
+        "temperatures": {
+          "B1": 1.2052963717893477,
+          "C1": 1.154793606602343
+        }
+      }
+    },
+    "score_proxy_w8": {
+      "target": "score_proxy",
+      "checkpoint": 8,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on mae.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          49.0
+        ],
+        "elapsed_frac": [
+          0.208955223880597,
+          0.23333333333333334
+        ],
+        "cw_frac_assessed": [
+          0.16,
+          0.3
+        ],
+        "cw_n_due": [
+          1.0,
+          4.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          4.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -55.0,
+          36.0
+        ],
+        "lms_total": [
+          0.0,
+          9350.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          7028.0
+        ],
+        "lms_per_week": [
+          0.0,
+          1168.75
+        ],
+        "lms_trend": [
+          0.0,
+          4.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          56.0
+        ],
+        "lms_total_pct": [
+          0.0027397260273972603,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.019178082191780823,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          4134.0
+        ],
+        "lms_resource": [
+          0.0,
+          335.0
+        ],
+        "lms_forumng": [
+          0.0,
+          4756.0
+        ],
+        "lms_quiz": [
+          0.0,
+          2140.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7032.0
+        ],
+        "lms_subpage": [
+          0.0,
+          632.0
+        ],
+        "lms_url": [
+          0.0,
+          1120.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          405.0
+        ],
+        "lms_other": [
+          0.0,
+          413.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF"
+        ]
+      },
+      "info": {
+        "gbdt_params": {
+          "n_estimators": 300,
+          "num_leaves": 15,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": "not applied: the quantile objective does not support them",
+        "n_train": 8919,
+        "n_calibration": 4454,
+        "b1_alpha": 0.022241937932659737,
+        "b1_l1_ratio": 0.9,
+        "conformal_q": {
+          "B0": 26.25,
+          "B1": 20.98679052516185,
+          "C1_cqr": 1.8092495285920762
+        }
+      }
+    },
+    "risk_fw_w12": {
+      "target": "risk_fw",
+      "checkpoint": 12,
+      "selected_model": "E1",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) did not beat E1 by the margin on pr_auc; e1 (the average of the calibrated B1 and C1 probabilities) beat C1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E1: C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on pr_auc.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          69.0
+        ],
+        "elapsed_frac": [
+          0.31343283582089554,
+          0.35
+        ],
+        "cw_frac_assessed": [
+          0.1111111111111111,
+          0.44
+        ],
+        "cw_n_due": [
+          1.0,
+          6.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          6.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -55.0,
+          61.0
+        ],
+        "lms_total": [
+          0.0,
+          9823.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1544.0
+        ],
+        "lms_per_week": [
+          0.0,
+          818.5833333333334
+        ],
+        "lms_trend": [
+          0.0,
+          6.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          84.0
+        ],
+        "lms_total_pct": [
+          0.002793296089385475,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.06528046421663443,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          4328.0
+        ],
+        "lms_resource": [
+          0.0,
+          1993.0
+        ],
+        "lms_forumng": [
+          0.0,
+          6849.0
+        ],
+        "lms_quiz": [
+          0.0,
+          2432.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7045.0
+        ],
+        "lms_subpage": [
+          0.0,
+          902.0
+        ],
+        "lms_url": [
+          0.0,
+          1544.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          418.0
+        ],
+        "lms_other": [
+          0.0,
+          620.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {
+          "cw_n_missing": 1,
+          "cw_score_mean": -1,
+          "cw_score_on_due": -1,
+          "cw_score_min": -1,
+          "cw_score_last": -1
+        },
+        "calibration_checks": {
+          "B1": "isotonic (33 levels)",
+          "C1": "isotonic (37 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (43 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 11135,
+        "n_calibration": 6019,
+        "train_event_rate": 0.4100583744948361,
+        "b0_driver": "cw_score_on_due",
+        "b1_C": 0.3,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w12": {
+      "target": "letter",
+      "checkpoint": 12,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on qwk.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          69.0
+        ],
+        "elapsed_frac": [
+          0.31343283582089554,
+          0.35
+        ],
+        "cw_frac_assessed": [
+          0.1111111111111111,
+          0.44
+        ],
+        "cw_n_due": [
+          1.0,
+          6.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          6.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -55.0,
+          39.0
+        ],
+        "lms_total": [
+          0.0,
+          9823.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1450.0
+        ],
+        "lms_per_week": [
+          0.0,
+          818.5833333333334
+        ],
+        "lms_trend": [
+          0.0,
+          6.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          84.0
+        ],
+        "lms_total_pct": [
+          0.005510653930933138,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.06528046421663443,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          4328.0
+        ],
+        "lms_resource": [
+          0.0,
+          1993.0
+        ],
+        "lms_forumng": [
+          0.0,
+          5891.0
+        ],
+        "lms_quiz": [
+          0.0,
+          2343.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7045.0
+        ],
+        "lms_subpage": [
+          0.0,
+          902.0
+        ],
+        "lms_url": [
+          0.0,
+          1544.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          418.0
+        ],
+        "lms_other": [
+          0.0,
+          620.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          3237,
+          5493,
+          1076
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 9806,
+        "n_calibration": 5190,
+        "b1_l2": 3.0,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {
+          "cw_n_missing": -1,
+          "cw_score_mean": 1,
+          "cw_score_on_due": 1,
+          "cw_score_min": 1,
+          "cw_score_last": 1
+        },
+        "calibration_checks": {
+          "B1": "temperature 1.46 (calibration log loss 0.797 -> 0.768)",
+          "C1": "temperature 1.22 (calibration log loss 0.723 -> 0.714)"
+        },
+        "temperatures": {
+          "B1": 1.4572862013200425,
+          "C1": 1.2192362922366338
+        }
+      }
+    },
+    "score_proxy_w12": {
+      "target": "score_proxy",
+      "checkpoint": 12,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on mae.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          69.0
+        ],
+        "elapsed_frac": [
+          0.31343283582089554,
+          0.35
+        ],
+        "cw_frac_assessed": [
+          0.225,
+          0.44
+        ],
+        "cw_n_due": [
+          2.0,
+          6.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          6.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -55.0,
+          39.0
+        ],
+        "lms_total": [
+          0.0,
+          9823.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1450.0
+        ],
+        "lms_per_week": [
+          0.0,
+          818.5833333333334
+        ],
+        "lms_trend": [
+          0.0,
+          5.4874371859296485
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          84.0
+        ],
+        "lms_total_pct": [
+          0.005510653930933138,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.06528046421663443,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          4328.0
+        ],
+        "lms_resource": [
+          0.0,
+          1993.0
+        ],
+        "lms_forumng": [
+          0.0,
+          5891.0
+        ],
+        "lms_quiz": [
+          0.0,
+          2343.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7045.0
+        ],
+        "lms_subpage": [
+          0.0,
+          902.0
+        ],
+        "lms_url": [
+          0.0,
+          1544.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          418.0
+        ],
+        "lms_other": [
+          0.0,
+          620.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF"
+        ]
+      },
+      "info": {
+        "gbdt_params": {
+          "n_estimators": 500,
+          "num_leaves": 31,
+          "learning_rate": 0.03,
+          "min_child_samples": 60
+        },
+        "monotone_constraints": "not applied: the quantile objective does not support them",
+        "n_train": 8920,
+        "n_calibration": 4457,
+        "b1_alpha": 0.025873914751454858,
+        "b1_l1_ratio": 0.9,
+        "conformal_q": {
+          "B0": 22.787777777777777,
+          "B1": 18.275733030139925,
+          "C1_cqr": 1.9251918200025813
+        }
+      }
+    },
+    "risk_fw_w16": {
+      "target": "risk_fw",
+      "checkpoint": 16,
+      "selected_model": "E2",
+      "selection_reason": "E2 (the average of the calibrated B1, C1 and random-forest probabilities) beat C1, the model that would otherwise be used, by at least the margin on pr_auc on the calibration term. Without E2: E1 (the average of the calibrated B1 and C1 probabilities) did not beat C1 by the margin on pr_auc; c1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on pr_auc.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          101.0
+        ],
+        "elapsed_frac": [
+          0.417910447761194,
+          0.4666666666666667
+        ],
+        "cw_frac_assessed": [
+          0.1111111111111111,
+          0.5
+        ],
+        "cw_n_due": [
+          1.0,
+          6.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          6.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -72.5,
+          61.0
+        ],
+        "lms_total": [
+          0.0,
+          12412.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1766.0
+        ],
+        "lms_per_week": [
+          0.0,
+          775.75
+        ],
+        "lms_trend": [
+          0.0,
+          8.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          112.0
+        ],
+        "lms_total_pct": [
+          0.002824858757062147,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.04943502824858757,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          5522.0
+        ],
+        "lms_resource": [
+          0.0,
+          4532.0
+        ],
+        "lms_forumng": [
+          0.0,
+          8405.0
+        ],
+        "lms_quiz": [
+          0.0,
+          3169.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7079.0
+        ],
+        "lms_subpage": [
+          0.0,
+          1125.0
+        ],
+        "lms_url": [
+          0.0,
+          1719.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          456.0
+        ],
+        "lms_other": [
+          0.0,
+          716.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "monotone_constraints": {
+          "cw_n_missing": 1,
+          "cw_score_mean": -1,
+          "cw_score_on_due": -1,
+          "cw_score_min": -1,
+          "cw_score_last": -1
+        },
+        "calibration_checks": {
+          "B1": "isotonic (40 levels)",
+          "C1": "isotonic (44 levels)",
+          "E1": "average of the calibrated B1 and C1 probabilities",
+          "RF": "isotonic (35 levels)",
+          "E2": "average of the calibrated B1, C1 and random-forest probabilities"
+        },
+        "n_train": 10781,
+        "n_calibration": 5834,
+        "train_event_rate": 0.3905945645116409,
+        "b0_driver": "cw_score_on_due",
+        "b1_C": 0.3,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "calibration_method": "isotonic",
+        "calibrated_models": [
+          "B1",
+          "C1",
+          "RF"
+        ],
+        "imbalance_handling": "class_weight='balanced' on training rows only; probabilities recalibrated on the calibration term"
+      }
+    },
+    "letter_w16": {
+      "target": "letter",
+      "checkpoint": 16,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on qwk.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "lms_last1w",
+        "lms_days_since_active",
+        "lms_inactive_weeks_end",
+        "lms_week_slope",
+        "lms_week_cv",
+        "lms_total_rel",
+        "lms_last1w_pct",
+        "cw_frac_late",
+        "cw_days_since_submit",
+        "cw_score_on_due_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          101.0
+        ],
+        "elapsed_frac": [
+          0.417910447761194,
+          0.4666666666666667
+        ],
+        "cw_frac_assessed": [
+          0.1111111111111111,
+          0.5
+        ],
+        "cw_n_due": [
+          1.0,
+          6.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          6.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -72.5,
+          50.0
+        ],
+        "lms_total": [
+          0.0,
+          12412.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1766.0
+        ],
+        "lms_per_week": [
+          0.0,
+          775.75
+        ],
+        "lms_trend": [
+          0.0,
+          8.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          112.0
+        ],
+        "lms_total_pct": [
+          0.002824858757062147,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.04943502824858757,
+          1.0
+        ],
+        "lms_last1w": [
+          0.0,
+          1746.0
+        ],
+        "lms_days_since_active": [
+          0.0,
+          112.0
+        ],
+        "lms_inactive_weeks_end": [
+          0.0,
+          16.0
+        ],
+        "lms_week_slope": [
+          -0.3357962697274028,
+          0.30423529411764705
+        ],
+        "lms_week_cv": [
+          0.20966727855532258,
+          3.872983346207417
+        ],
+        "lms_total_rel": [
+          0.0007902015013828526,
+          33.37106918238994
+        ],
+        "lms_last1w_pct": [
+          0.08757062146892655,
+          1.0
+        ],
+        "cw_frac_late": [
+          0.0,
+          1.0
+        ],
+        "cw_days_since_submit": [
+          0.0,
+          112.0
+        ],
+        "cw_score_on_due_pct": [
+          0.00847457627118644,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          5522.0
+        ],
+        "lms_resource": [
+          0.0,
+          4532.0
+        ],
+        "lms_forumng": [
+          0.0,
+          6858.0
+        ],
+        "lms_quiz": [
+          0.0,
+          3169.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7079.0
+        ],
+        "lms_subpage": [
+          0.0,
+          1125.0
+        ],
+        "lms_url": [
+          0.0,
+          1719.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          456.0
+        ],
+        "lms_other": [
+          0.0,
+          716.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF",
+          "GGG"
+        ]
+      },
+      "info": {
+        "class_counts_train": [
+          3237,
+          5494,
+          1076
+        ],
+        "sparse_band_fallback": false,
+        "n_train": 9807,
+        "n_calibration": 5190,
+        "b1_l2": 30.0,
+        "b1_converged": true,
+        "gbdt_params": {
+          "n_estimators": 150,
+          "num_leaves": 7,
+          "learning_rate": 0.05,
+          "min_child_samples": 40
+        },
+        "monotone_constraints": {
+          "cw_n_missing": -1,
+          "cw_score_mean": 1,
+          "cw_score_on_due": 1,
+          "cw_score_min": 1,
+          "cw_score_last": 1,
+          "lms_days_since_active": -1,
+          "lms_inactive_weeks_end": -1,
+          "cw_frac_late": -1,
+          "cw_score_on_due_pct": 1
+        },
+        "calibration_checks": {
+          "B1": "temperature 1.30 (calibration log loss 0.702 -> 0.686)",
+          "C1": "temperature 1.21 (calibration log loss 0.674 -> 0.666)"
+        },
+        "temperatures": {
+          "B1": 1.301423765968471,
+          "C1": 1.2086160133842543
+        }
+      }
+    },
+    "score_proxy_w16": {
+      "target": "score_proxy",
+      "checkpoint": 16,
+      "selected_model": "C1",
+      "selection_reason": "C1 showed skill and beat the simpler qualifying models on the calibration term by at least the margin on mae.",
+      "no_skill": false,
+      "numeric_features": [
+        "prior_n_courses",
+        "n_cw_items_total",
+        "term_load",
+        "registration_day",
+        "elapsed_frac",
+        "cw_frac_assessed",
+        "cw_n_due",
+        "cw_n_missing",
+        "cw_n_pending",
+        "cw_score_mean",
+        "cw_score_on_due",
+        "cw_score_min",
+        "cw_score_last",
+        "cw_lateness_mean",
+        "lms_total",
+        "lms_preterm",
+        "lms_last2w",
+        "lms_per_week",
+        "lms_trend",
+        "lms_active_week_frac",
+        "lms_active_days",
+        "lms_total_pct",
+        "lms_last2w_pct",
+        "prior_attempts",
+        "studied_credits",
+        "highest_education_level",
+        "lms_oucontent",
+        "lms_resource",
+        "lms_forumng",
+        "lms_quiz",
+        "lms_homepage",
+        "lms_subpage",
+        "lms_url",
+        "lms_ouwiki",
+        "lms_other"
+      ],
+      "categorical_features": [
+        "course_id"
+      ],
+      "training_ranges": {
+        "prior_n_courses": [
+          0.0,
+          0.0
+        ],
+        "n_cw_items_total": [
+          4.0,
+          13.0
+        ],
+        "term_load": [
+          1.0,
+          2.0
+        ],
+        "registration_day": [
+          -310.0,
+          101.0
+        ],
+        "elapsed_frac": [
+          0.417910447761194,
+          0.4666666666666667
+        ],
+        "cw_frac_assessed": [
+          0.3,
+          0.5
+        ],
+        "cw_n_due": [
+          2.0,
+          6.0
+        ],
+        "cw_n_missing": [
+          0.0,
+          6.0
+        ],
+        "cw_n_pending": [
+          0.0,
+          2.0
+        ],
+        "cw_score_mean": [
+          0.0,
+          100.0
+        ],
+        "cw_score_on_due": [
+          0.0,
+          100.0
+        ],
+        "cw_score_min": [
+          0.0,
+          100.0
+        ],
+        "cw_score_last": [
+          0.0,
+          100.0
+        ],
+        "cw_lateness_mean": [
+          -72.5,
+          50.0
+        ],
+        "lms_total": [
+          0.0,
+          12412.0
+        ],
+        "lms_preterm": [
+          0.0,
+          2809.0
+        ],
+        "lms_last2w": [
+          0.0,
+          1766.0
+        ],
+        "lms_per_week": [
+          0.0,
+          775.75
+        ],
+        "lms_trend": [
+          0.0,
+          8.0
+        ],
+        "lms_active_week_frac": [
+          0.0,
+          1.0
+        ],
+        "lms_active_days": [
+          0.0,
+          112.0
+        ],
+        "lms_total_pct": [
+          0.002824858757062147,
+          1.0
+        ],
+        "lms_last2w_pct": [
+          0.04943502824858757,
+          1.0
+        ],
+        "prior_attempts": [
+          0.0,
+          5.0
+        ],
+        "studied_credits": [
+          30.0,
+          420.0
+        ],
+        "highest_education_level": [
+          0.0,
+          4.0
+        ],
+        "lms_oucontent": [
+          0.0,
+          5522.0
+        ],
+        "lms_resource": [
+          0.0,
+          4532.0
+        ],
+        "lms_forumng": [
+          0.0,
+          6858.0
+        ],
+        "lms_quiz": [
+          0.0,
+          3169.0
+        ],
+        "lms_homepage": [
+          0.0,
+          7079.0
+        ],
+        "lms_subpage": [
+          0.0,
+          1125.0
+        ],
+        "lms_url": [
+          0.0,
+          1719.0
+        ],
+        "lms_ouwiki": [
+          0.0,
+          456.0
+        ],
+        "lms_other": [
+          0.0,
+          716.0
+        ]
+      },
+      "categories": {
+        "course_id": [
+          "AAA",
+          "BBB",
+          "DDD",
+          "EEE",
+          "FFF"
+        ]
+      },
+      "info": {
+        "gbdt_params": {
+          "n_estimators": 500,
+          "num_leaves": 31,
+          "learning_rate": 0.03,
+          "min_child_samples": 60
+        },
+        "monotone_constraints": "not applied: the quantile objective does not support them",
+        "n_train": 8921,
+        "n_calibration": 4457,
+        "b1_alpha": 0.028141444448743703,
+        "b1_l1_ratio": 0.9,
+        "conformal_q": {
+          "B0": 17.512727272727275,
+          "B1": 12.507711134490165,
+          "C1_cqr": 0.6141301950354858
+        }
+      }
+    }
+  },
+  "label_definitions": {
+    "risk_fw": "final_result Fail, or Withdrawn with an unregistration date after the checkpoint cut-off.",
+    "risk_gpa": "not supported",
+    "letter": "PROXY: OULAD final_result on the ordered scale Fail < Pass < Distinction, conditional on the student not withdrawing. Not a letter grade.",
+    "term_gpa": "",
+    "score_proxy": "PROXY: final weighted coursework score (TMA/CMA, 0-100, unsubmitted = 0). Not a GPA and excludes the exam."
+  },
+  "grade_summary_rule": {
+    "rule": "argmax",
+    "calibration_mean_qwk": {
+      "argmax": 0.395883568594759,
+      "median": 0.382436060813259,
+      "expected": 0.36427875579269753
+    },
+    "description": "How one predicted grade is taken from the grade probabilities (argmax = most likely; median; expected = rounded probability-weighted mean). Chosen on the calibration term."
+  },
+  "training_seconds": 1163.6
+}

@@ -1,0 +1,973 @@
+{
+  "A": [
+    {
+      "day": 14,
+      "fold": "fold0",
+      "rows": {
+        "train": 17993,
+        "choice": 3339,
+        "score": 1117
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7072308427961278,
+          "no_skill": false,
+          "score_roc_auc": 0.7074604566565981
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7088266617444429,
+          "no_skill": false,
+          "score_roc_auc": 0.7092386891422262,
+          "paired_lower_5pct": -0.002024520757575432
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7100242521242678,
+          "no_skill": false,
+          "score_roc_auc": 0.7119409529377376,
+          "paired_lower_5pct": -0.0014733706974606351
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7105110350044529,
+          "no_skill": false,
+          "score_roc_auc": 0.7133018285751405,
+          "paired_lower_5pct": -0.0015571817312941493
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7074604566565981
+      },
+      "new": {
+        "feature_set": "standard",
+        "roc_auc": 0.7074604566565981
+      },
+      "diff": 0.0
+    },
+    {
+      "day": 14,
+      "fold": "fold1",
+      "rows": {
+        "train": 17968,
+        "choice": 3361,
+        "score": 1120
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.6975568091323963,
+          "no_skill": false,
+          "score_roc_auc": 0.7409905563275179
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.6972976069056,
+          "no_skill": false,
+          "score_roc_auc": 0.7421050769389121,
+          "paired_lower_5pct": -0.003745673634370455
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7007816176113607,
+          "no_skill": false,
+          "score_roc_auc": 0.744724924090371,
+          "paired_lower_5pct": -0.0008526146381954146
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.6988027162586361,
+          "no_skill": false,
+          "score_roc_auc": 0.7441620348926973,
+          "paired_lower_5pct": -0.003586769515669968
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7409905563275179
+      },
+      "new": {
+        "feature_set": "standard",
+        "roc_auc": 0.7409905563275179
+      },
+      "diff": 0.0
+    },
+    {
+      "day": 14,
+      "fold": "fold2",
+      "rows": {
+        "train": 17941,
+        "choice": 3386,
+        "score": 1121
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7073526699097283,
+          "no_skill": false,
+          "score_roc_auc": 0.7271795119438542
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7038594652726462,
+          "no_skill": false,
+          "score_roc_auc": 0.7266483162706845,
+          "paired_lower_5pct": -0.0067417151003944685
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7129004148608327,
+          "no_skill": false,
+          "score_roc_auc": 0.727905479363853,
+          "paired_lower_5pct": 0.0019662566040285824
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7143332154994733,
+          "no_skill": false,
+          "score_roc_auc": 0.7278523597965358,
+          "paired_lower_5pct": 0.0024743557034053233
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7271795119438542
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.7278523597965358
+      },
+      "diff": 0.000672847852681624
+    },
+    {
+      "day": 14,
+      "fold": "fold3",
+      "rows": {
+        "train": 17965,
+        "choice": 3358,
+        "score": 1127
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7035555293315503,
+          "no_skill": false,
+          "score_roc_auc": 0.7445063124354663
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7027373442655276,
+          "no_skill": false,
+          "score_roc_auc": 0.7455990320721131,
+          "paired_lower_5pct": -0.0036596302647526834
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7068943433815764,
+          "no_skill": false,
+          "score_roc_auc": 0.7476514446070327,
+          "paired_lower_5pct": -0.0008172695429329246
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7041772065971228,
+          "no_skill": false,
+          "score_roc_auc": 0.7477021214597467,
+          "paired_lower_5pct": -0.004294477461500612
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7445063124354663
+      },
+      "new": {
+        "feature_set": "standard",
+        "roc_auc": 0.7445063124354663
+      },
+      "diff": 0.0
+    },
+    {
+      "day": 14,
+      "fold": "fold4",
+      "rows": {
+        "train": 17972,
+        "choice": 3370,
+        "score": 1106
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7047442120701745,
+          "no_skill": false,
+          "score_roc_auc": 0.7470873383468633
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7054055760066085,
+          "no_skill": false,
+          "score_roc_auc": 0.7461228148812191,
+          "paired_lower_5pct": -0.0029338870916916725
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7083424953746067,
+          "no_skill": false,
+          "score_roc_auc": 0.7472716104719691,
+          "paired_lower_5pct": -0.0018234404177144893
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7110785131273127,
+          "no_skill": false,
+          "score_roc_auc": 0.7493733087637166,
+          "paired_lower_5pct": 0.0005923440302114616
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7470873383468633
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.7493733087637166
+      },
+      "diff": 0.0022859704168533
+    },
+    {
+      "day": 28,
+      "fold": "fold0",
+      "rows": {
+        "train": 17600,
+        "choice": 3316,
+        "score": 1101
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7752291060721368,
+          "no_skill": false,
+          "score_roc_auc": 0.7628159326900604
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7809562813359424,
+          "no_skill": false,
+          "score_roc_auc": 0.7706537344329072,
+          "paired_lower_5pct": 0.002622608911873481
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7829673251545948,
+          "no_skill": false,
+          "score_roc_auc": 0.7726770391639677,
+          "paired_lower_5pct": 0.003616593501910592
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7850842527154388,
+          "no_skill": false,
+          "score_roc_auc": 0.7733998864812527,
+          "paired_lower_5pct": 0.005979246774300162
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7628159326900604
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.7733998864812527
+      },
+      "diff": 0.010583953791192258
+    },
+    {
+      "day": 28,
+      "fold": "fold1",
+      "rows": {
+        "train": 17632,
+        "choice": 3289,
+        "score": 1096
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7647518831866116,
+          "no_skill": false,
+          "score_roc_auc": 0.8016181011355392
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7612283929756571,
+          "no_skill": false,
+          "score_roc_auc": 0.8038031282163767,
+          "paired_lower_5pct": -0.006769155335857196
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7682469589232821,
+          "no_skill": false,
+          "score_roc_auc": 0.8091028734371573,
+          "paired_lower_5pct": 0.0005278170296662944
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7690889840167477,
+          "no_skill": false,
+          "score_roc_auc": 0.8093441544198289,
+          "paired_lower_5pct": 0.0007991687383369584
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8016181011355392
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.8093441544198289
+      },
+      "diff": 0.007726053284289658
+    },
+    {
+      "day": 28,
+      "fold": "fold2",
+      "rows": {
+        "train": 17614,
+        "choice": 3299,
+        "score": 1105
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7767814811157279,
+          "no_skill": false,
+          "score_roc_auc": 0.7895631323777402
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.7886474733026752,
+          "no_skill": false,
+          "score_roc_auc": 0.7918324462478921,
+          "paired_lower_5pct": 0.007941050075152879
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7792291422219104,
+          "no_skill": false,
+          "score_roc_auc": 0.7941445773608768,
+          "paired_lower_5pct": -0.0004833375119282612
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7846318235618344,
+          "no_skill": false,
+          "score_roc_auc": 0.7970923798482294,
+          "paired_lower_5pct": 0.004215234477279362
+        }
+      },
+      "deployed": {
+        "feature_set": "standard + weekly patterns",
+        "roc_auc": 0.7918324462478921
+      },
+      "new": {
+        "feature_set": "standard + weekly patterns",
+        "roc_auc": 0.7918324462478921
+      },
+      "diff": 0.0
+    },
+    {
+      "day": 28,
+      "fold": "fold3",
+      "rows": {
+        "train": 17588,
+        "choice": 3333,
+        "score": 1096
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.7726951681363043,
+          "no_skill": false,
+          "score_roc_auc": 0.784974618260667
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7703495456614997,
+          "no_skill": false,
+          "score_roc_auc": 0.788119049307786,
+          "paired_lower_5pct": -0.006039821877153228
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7725909121520351,
+          "no_skill": false,
+          "score_roc_auc": 0.7841538913600762,
+          "paired_lower_5pct": -0.003488847990798227
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.777148282943771,
+          "no_skill": false,
+          "score_roc_auc": 0.7914610627568994,
+          "paired_lower_5pct": 0.0005334845508357279
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.784974618260667
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.7914610627568994
+      },
+      "diff": 0.00648644449623248
+    },
+    {
+      "day": 28,
+      "fold": "fold4",
+      "rows": {
+        "train": 17651,
+        "choice": 3270,
+        "score": 1098
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7691512348622018,
+          "no_skill": false,
+          "score_roc_auc": 0.7941265664118176
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7725493745536551,
+          "no_skill": false,
+          "score_roc_auc": 0.8028839835971117,
+          "paired_lower_5pct": -0.00010436978031161939
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7706717338137689,
+          "no_skill": false,
+          "score_roc_auc": 0.8042654922719752,
+          "paired_lower_5pct": -0.0013659287501130379
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7741986005894526,
+          "no_skill": false,
+          "score_roc_auc": 0.808750341165252,
+          "paired_lower_5pct": 0.0010237487153294477
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7941265664118176
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.808750341165252
+      },
+      "diff": 0.01462377475343446
+    },
+    {
+      "day": 56,
+      "fold": "fold0",
+      "rows": {
+        "train": 16997,
+        "choice": 3160,
+        "score": 1053
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.8134514353587099,
+          "no_skill": false,
+          "score_roc_auc": 0.8385600528420974
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8115964392129094,
+          "no_skill": false,
+          "score_roc_auc": 0.8414333418957103,
+          "paired_lower_5pct": -0.004191577988778011
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8141845161335408,
+          "no_skill": false,
+          "score_roc_auc": 0.8455671351510036,
+          "paired_lower_5pct": -0.0024545243494919376
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8159869956222536,
+          "no_skill": false,
+          "score_roc_auc": 0.8489303144838721,
+          "paired_lower_5pct": -0.0011146301340167863
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8385600528420974
+      },
+      "new": {
+        "feature_set": "standard",
+        "roc_auc": 0.8385600528420974
+      },
+      "diff": 0.0
+    },
+    {
+      "day": 56,
+      "fold": "fold1",
+      "rows": {
+        "train": 16999,
+        "choice": 3159,
+        "score": 1054
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8173558013018423,
+          "no_skill": false,
+          "score_roc_auc": 0.8344659447261216
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.8264454016603795,
+          "no_skill": false,
+          "score_roc_auc": 0.8404922921368072,
+          "paired_lower_5pct": 0.006363787815749589
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8245968392231143,
+          "no_skill": false,
+          "score_roc_auc": 0.8448444506315759,
+          "paired_lower_5pct": 0.0035483049057077553
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8271946807423719,
+          "no_skill": false,
+          "score_roc_auc": 0.8449342047419477,
+          "paired_lower_5pct": 0.006055169668657163
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8344659447261216
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.8449342047419477
+      },
+      "diff": 0.010468260015826125
+    },
+    {
+      "day": 56,
+      "fold": "fold2",
+      "rows": {
+        "train": 16963,
+        "choice": 3181,
+        "score": 1066
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.815588961402306,
+          "no_skill": false,
+          "score_roc_auc": 0.8397217183496013
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8181581099166695,
+          "no_skill": false,
+          "score_roc_auc": 0.8414222884454811,
+          "paired_lower_5pct": 0.00021363100894766242
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8218975763462293,
+          "no_skill": false,
+          "score_roc_auc": 0.8410389853445049,
+          "paired_lower_5pct": 0.0031886857602780707
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.823086485026394,
+          "no_skill": false,
+          "score_roc_auc": 0.8436681206990873,
+          "paired_lower_5pct": 0.0036632841528885297
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8397217183496013
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.8436681206990873
+      },
+      "diff": 0.003946402349485956
+    },
+    {
+      "day": 56,
+      "fold": "fold3",
+      "rows": {
+        "train": 16978,
+        "choice": 3166,
+        "score": 1066
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8084130197593065,
+          "no_skill": false,
+          "score_roc_auc": 0.8565729476199886
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.812829754928583,
+          "no_skill": false,
+          "score_roc_auc": 0.8595929354654694,
+          "paired_lower_5pct": 0.001942026430106203
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8143317495563551,
+          "no_skill": false,
+          "score_roc_auc": 0.867789779018914,
+          "paired_lower_5pct": 0.002941901603489061
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8159487297819221,
+          "no_skill": false,
+          "score_roc_auc": 0.8684608874290211,
+          "paired_lower_5pct": 0.004515114018713984
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8565729476199886
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.8684608874290211
+      },
+      "diff": 0.011887939809032466
+    },
+    {
+      "day": 56,
+      "fold": "fold4",
+      "rows": {
+        "train": 16953,
+        "choice": 3193,
+        "score": 1064
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8092469857778204,
+          "no_skill": false,
+          "score_roc_auc": 0.8487515164683941
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8128303720647913,
+          "no_skill": false,
+          "score_roc_auc": 0.8470693682437939,
+          "paired_lower_5pct": 0.0015249442667162661
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8153641214609878,
+          "no_skill": false,
+          "score_roc_auc": 0.8477701124449997,
+          "paired_lower_5pct": 0.0027325481990336463
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8158571251521879,
+          "no_skill": false,
+          "score_roc_auc": 0.8455719122892786,
+          "paired_lower_5pct": 0.003279827357287396
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8487515164683941
+      },
+      "new": {
+        "feature_set": "standard + assessment detail + weekly patterns",
+        "roc_auc": 0.8455719122892786
+      },
+      "diff": -0.0031796041791154472
+    }
+  ],
+  "B": [
+    {
+      "week": 4,
+      "cutoff_day": 27,
+      "rows": {
+        "train": 4122,
+        "choice": 7689,
+        "score": 6506
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.681258199063886,
+          "no_skill": false,
+          "score_roc_auc": 0.7495715005865469
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.6810500272294304,
+          "no_skill": false,
+          "score_roc_auc": 0.7208235153780657,
+          "paired_lower_5pct": -0.004101981993511838
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.6943350695648667,
+          "no_skill": false,
+          "score_roc_auc": 0.7394269029049039,
+          "paired_lower_5pct": 0.00896974438461549
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.6820896606041321,
+          "no_skill": false,
+          "score_roc_auc": 0.7488260785703185,
+          "paired_lower_5pct": -0.002169216607126989
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7495715005865469
+      },
+      "new": {
+        "feature_set": "standard + assessment detail",
+        "roc_auc": 0.7394269029049039
+      },
+      "diff": -0.010144597681642997
+    },
+    {
+      "week": 8,
+      "cutoff_day": 55,
+      "rows": {
+        "train": 3960,
+        "choice": 7470,
+        "score": 6210
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7452099543129544,
+          "no_skill": false,
+          "score_roc_auc": 0.7916079223423264
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7473760838298693,
+          "no_skill": false,
+          "score_roc_auc": 0.7918235835765852,
+          "paired_lower_5pct": -0.0004190330164139888
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7366518672549602,
+          "no_skill": false,
+          "score_roc_auc": 0.7934837208918675,
+          "paired_lower_5pct": -0.011642125751269338
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7378742320553611,
+          "no_skill": false,
+          "score_roc_auc": 0.7950997967010461,
+          "paired_lower_5pct": -0.011272886003350512
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.7916079223423264
+      },
+      "new": {
+        "feature_set": "standard",
+        "roc_auc": 0.7916079223423264
+      },
+      "diff": 0.0
+    },
+    {
+      "week": 12,
+      "cutoff_day": 83,
+      "rows": {
+        "train": 3817,
+        "choice": 7318,
+        "score": 6019
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.8008318414762701,
+          "no_skill": false,
+          "score_roc_auc": 0.8547158580058861
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7990860587281708,
+          "no_skill": false,
+          "score_roc_auc": 0.8572591011408476,
+          "paired_lower_5pct": -0.004424554697204824
+        },
+        "standard + assessment detail": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.7943013830129353,
+          "no_skill": false,
+          "score_roc_auc": 0.8568142532184048,
+          "paired_lower_5pct": -0.008630330584078794
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8019422967349895,
+          "no_skill": false,
+          "score_roc_auc": 0.8603020287974961,
+          "paired_lower_5pct": -0.001573062288525795
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8547158580058861
+      },
+      "new": {
+        "feature_set": "standard",
+        "roc_auc": 0.8547158580058861
+      },
+      "diff": 0.0
+    },
+    {
+      "week": 16,
+      "cutoff_day": 111,
+      "rows": {
+        "train": 3702,
+        "choice": 7079,
+        "score": 5834
+      },
+      "sets": {
+        "standard": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.8405731006181303,
+          "no_skill": false,
+          "score_roc_auc": 0.8750974813841226
+        },
+        "standard + weekly patterns": {
+          "selected_model": "E2",
+          "choice_pr_auc": 0.8476812777710265,
+          "no_skill": false,
+          "score_roc_auc": 0.8809991643421876,
+          "paired_lower_5pct": 0.005345607331057739
+        },
+        "standard + assessment detail": {
+          "selected_model": "C1",
+          "choice_pr_auc": 0.8335980510175853,
+          "no_skill": false,
+          "score_roc_auc": 0.8736543239157858,
+          "paired_lower_5pct": -0.009458975574299828
+        },
+        "standard + assessment detail + weekly patterns": {
+          "selected_model": "E1",
+          "choice_pr_auc": 0.8449030899920116,
+          "no_skill": false,
+          "score_roc_auc": 0.8817224269003879,
+          "paired_lower_5pct": 0.002132929697077285
+        }
+      },
+      "deployed": {
+        "feature_set": "standard",
+        "roc_auc": 0.8750974813841226
+      },
+      "new": {
+        "feature_set": "standard + weekly patterns",
+        "roc_auc": 0.8809991643421876
+      },
+      "diff": 0.005901682958065035
+    }
+  ],
+  "summary": {
+    "fold_seed": 11,
+    "score_seed": 1100,
+    "A_fold_avg_diff": {
+      "fold0": 0.0035279845970640857,
+      "fold1": 0.006064771100038595,
+      "fold2": 0.0015397500673891933,
+      "fold3": 0.006124794768421649,
+      "fold4": 0.004576713663724104
+    },
+    "A_day_avg_diff": {
+      "14": 0.0005917636539069848,
+      "28": 0.007884045265029772,
+      "56": 0.00462459959904582
+    },
+    "A_mean_roc_auc": {
+      "deployed": {
+        "14": 0.7334448351420599,
+        "28": 0.7870735329491951,
+        "56": 0.8436144360012406
+      },
+      "new": {
+        "14": 0.7340365987959669,
+        "28": 0.794957578214225,
+        "56": 0.8482390356002865
+      }
+    },
+    "A_new_feature_sets": {
+      "standard + assessment detail + weekly patterns": 10,
+      "standard": 4,
+      "standard + weekly patterns": 1
+    },
+    "B_week_diff": {
+      "4": -0.010144597681642997,
+      "8": 0.0,
+      "12": 0.0,
+      "16": 0.005901682958065035
+    },
+    "B_new_feature_sets": {
+      "4": "standard + assessment detail",
+      "8": "standard",
+      "12": "standard",
+      "16": "standard + weekly patterns"
+    },
+    "checks": {
+      "A_gain": {
+        "value": 0.004366802839327525,
+        "threshold": 0.003,
+        "pass": true
+      },
+      "A_folds": {
+        "value": 5,
+        "threshold": 4,
+        "pass": true
+      },
+      "A_no_harm": {
+        "value": 0.0005917636539069848,
+        "threshold": -0.002,
+        "pass": true
+      },
+      "B_no_week_worse": {
+        "value": -0.010144597681642997,
+        "threshold": -0.002,
+        "pass": false
+      },
+      "B_mean_not_negative": {
+        "value": -0.0010607286808944905,
+        "threshold": 0.0,
+        "pass": false
+      }
+    },
+    "decision": "DO NOT ADOPT",
+    "seconds": 1915.9
+  }
+}

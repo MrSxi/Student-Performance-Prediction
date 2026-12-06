@@ -1,0 +1,219 @@
+% Phase 6 write-up: matched-protocol comparison of the early-warning risk model with published OULAD results.
+% Source record: outputs/experiments/PHASE6_WRITEUP.md. Numbers: PHASE5_CONFIRM.json, PHASE5_RETRAIN.json, PHASE3_DIAGNOSTICS.md, PHASE4_RESULTS.md, PHASE4B_RESULTS.md.
+% Compile with XeLaTeX (fontspec, Times New Roman).
+\documentclass[a4paper,11pt]{letter}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{amsmath}
+\geometry{left=15mm, right=15mm, top=10mm, bottom=12mm}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[colorlinks=true, urlcolor=blue, citecolor=black, linkcolor=black]{hyperref}
+\definecolor{headercolor}{RGB}{54,54,54}
+\definecolor{namecolor}{RGB}{40,40,40}
+\definecolor{sectioncolor}{RGB}{200,50,50}
+\setmainfont{Times New Roman}
+\pagestyle{plain}
+\newcommand{\sect}[1]{\vspace{0.5em}\noindent\textbf{#1}\par\vspace{0.15em}}
+\newcommand{\tcap}[1]{\par\vspace{0.4em}\noindent\textbf{#1}\par\vspace{0.2em}}
+\newcommand{\win}{\textbf{WIN}}
+\newcommand{\ra}{$\rightarrow$}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{document}
+\begin{center}
+    \textbf{\huge Amir Besher}\\
+    \noindent\rule{18cm}{1pt} \\
+    \textcolor{headercolor}{\small \textbf{Email:} \href{mailto:amirbeshir78@gmail.com}{amirbeshir78@gmail.com} \quad \textbf{Computer Science Portfolio:} \href{https://amirbeshir.me/}{amirbeshir.me} \quad \textbf{Github:} \href{https://github.com/MrSxi}{Amir Besher}
+    }\\
+    \vspace{-0.45em}
+    \noindent\rule{18cm}{1pt}
+\end{center}
+
+\begin{center}
+{\large\textbf{Early Warning on OULAD: A Pre-Registered Comparison with Published Results under Matched Protocols}}\\[0.25em]
+Research note, 5 November 2026. All results are development tests.
+\end{center}
+
+\sect{Abstract}
+We compare the risk model of a checkpoint early-warning tool with the two strongest peer-reviewed results on the Open University Learning Analytics Dataset (OULAD), those of Oğul and Balcıoğlu [4] and of Wu, Jia and Pham [6]. The event is a final result of Fail or Withdrawn. We reproduced each study's population, cut-off day and evaluation design, matching every published row count exactly. We fixed the verdict rule in advance, froze the pipeline by SHA-256 hash and scored it once on split seeds never used during development. Without protected attributes, the tool is ahead of Wu et al.'s random-split result that uses them (ROC-AUC 0.784 against 0.775). On their 2013 \ra{} 2014 split it ties without protected attributes and is ahead with them. Against Oğul and Balcıoğlu every comparison is a tie, on ROC-AUC and PR-AUC at days 14, 28, 42 and 56, with our means 0.001 to 0.004 below theirs. Protected attributes add only 0.002 to 0.008 to our model, while removing demographic or background variables cost the published models 0.012 to 0.026. Two development findings qualify how such benchmarks should be read. Assessment-detail features that gain 0.004 to 0.006 in random splits lost 0.010 at week 4 on the next term, and the calibration slope fell to about 0.7 from 2013 to 2014 when calibration used a random holdout.
+
+\sect{1. Question}
+Does the tool's risk model, unchanged and without protected attributes, match or beat the best published OULAD early-warning results when it is evaluated exactly as those studies were? The definition of ``beat'' was written before any experiment. It requires the same event, population, cut-off and kind of split, a mean ROC-AUC above the published value with the lower 95\% bound also above it, reported PR-AUC and calibration, and no loss on the tool's own strict term-forward test.
+
+\sect{2. Data, event and comparators}
+OULAD [2] holds 32,593 module enrolments from 2013 and 2014. The event is a final result of Fail or Withdrawn, against Pass or Distinction. Both comparators were read in full.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+Study & Design & Cut-off & Published ROC-AUC \\
+\midrule
+Oğul and Balcıoğlu [4] & StratifiedGroupKFold by student, 5 folds. Gradient boosting with demographics & records up to day 14, 28, 42, 56 & CV means 0.747, 0.792, 0.812, 0.835. Day-28 held-out test 0.790, or 0.778 with demographics excluded \\
+Wu, Jia and Pham [6] & GroupShuffleSplit by student, 80/20 & before day 28 & All 22 features, including protected: 0.7747. Behaviour only: 0.7504 \\
+Wu, Jia and Pham [6] & Train on 2013, test on 2014 & before day 28 & All features: 0.7470. Behaviour only: 0.7090 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent A preprint [3] reports 0.806 and 0.860 but splits by row rather than by student and keeps students who had already withdrawn, so it is not used as a target. A further study [7] was available as an abstract only and is not used either.
+
+\sect{3. Method}
+\textit{The model.} The tool's risk model is used unchanged. For each checkpoint it fits a base rate (B0), a class-weighted logistic regression (B1) and LightGBM with monotone constraints (C1). It then tries two ensembles, the average of the calibrated B1 and C1 probabilities (E1) and the average of calibrated B1, C1 and a random forest (E2). Probabilities are recalibrated (Platt or isotonic) on a calibration part grouped by student. A more complex model replaces a simpler one only if it beats it by 0.01 PR-AUC on that calibration part, and the same margin decides whether richer weekly features replace the standard set. The inputs are prior education, previous attempts, credits, registration day, activity totals and coursework already due. No protected attributes are used.
+
+\textit{Matched protocols.} The replica keeps all 32,593 enrolments and applies each study's exclusion rule exactly. The resulting row counts equal the published ones: 28,061, 27,522, 27,012 and 26,513 at days 14, 28, 42 and 56 for [4], and 27,553 for [6]. Daily click data reproduce the cut-offs ``up to day $d$'' [4] and ``before day 28'' [6], and a coursework score counts from the day it was submitted, as in both studies. The designs are 5-fold student-grouped cross-validation [4], 10 repeated student-grouped 80/20 splits [6], and 2013 \ra{} 2014 with five calibration seeds [6]. Every training part keeps a 20\% student-grouped calibration part for the tool's calibrators and selection rule. Two feature policies are reported. ``Ours'' is the tool's input set. ``With protected'' adds gender, region, deprivation band, age band and disability, only so that comparisons with figures that use them are like for like. The tool never uses them.
+
+\textit{Verdict rule.} A result is a WIN if the mean is above the published value and the lower 95\% bound is above it too, a LOSS if the upper bound is below it, and a TIE otherwise. For cross-validation and repeated splits the bound is a t-interval of the mean over splits, which is approximate because splits share rows. The 2013 \ra{} 2014 design has one fixed test year, so it uses a student-cluster bootstrap of the five-seed mean (2,000 resamples).
+
+\textit{Freeze and fresh seeds.} The 33 pipeline files were hashed and the package versions recorded before the confirmation run. The pipeline was then scored once on seeds no earlier phase had used (fold seed 2026, repeated-split seeds 2026 to 2035, calibration seeds 2026 to 2030). All hashes still matched afterwards.
+
+\sect{4. Results under the published protocols}
+\tcap{Table 1. ROC-AUC, like-for-like policy (fresh seeds)}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}ll >{\raggedright\arraybackslash}X lll@{}}
+\toprule
+Study and design & Day & Policy & Published & Ours, mean [95\% CI] & Verdict \\
+\midrule
+{[4]}, 5-fold CV & 14 & with protected & 0.747 & 0.7454 [0.7390, 0.7519] & TIE \\
+{[4]}, 5-fold CV & 28 & with protected & 0.792 & 0.7907 [0.7820, 0.7994] & TIE \\
+{[4]}, 5-fold CV & 28 & ours vs demographics excluded & 0.778 & 0.7858 [0.7762, 0.7954] & TIE \\
+{[4]}, 5-fold CV & 42 & with protected & 0.812 & 0.8083 [0.7961, 0.8206] & TIE \\
+{[4]}, 5-fold CV & 56 & with protected & 0.835 & 0.8327 [0.8282, 0.8371] & TIE \\
+{[6]}, 10 $\times$ 80/20 & 28 & with protected & 0.7747 & 0.7880 [0.7835, 0.7924] & \win \\
+{[6]}, 10 $\times$ 80/20 & 28 & ours vs behaviour only$^{*}$ & 0.7504 & 0.7844 [0.7805, 0.7884] & \win \\
+{[6]}, 2013 \ra{} 2014 & 28 & with protected & 0.7470 & 0.7566 [0.7490, 0.7643] & \win \\
+{[6]}, 2013 \ra{} 2014 & 28 & ours vs behaviour only$^{*}$ & 0.7090 & 0.7506 [0.7430, 0.7584] & \win \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent{\small $^{*}$ The behaviour-only models of [6] drop all nine background variables, including prior education, previous attempts and credits, which ``ours'' keeps. These two wins partly reflect information their models did not have, so Table 2 is the stricter test.}
+
+\tcap{Table 2. No protected attributes, against figures that use them}
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Study and design & Day & Published, with protected & Ours, no protected [95\% CI] & Verdict \\
+\midrule
+{[4]}, 5-fold CV & 14 & 0.747 & 0.7377 [0.7283, 0.7471] & TIE (on the edge) \\
+{[4]}, 5-fold CV & 28 & 0.792 & 0.7858 [0.7762, 0.7954] & TIE \\
+{[4]}, 5-fold CV & 42 & 0.812 & 0.8048 [0.7904, 0.8193] & TIE \\
+{[4]}, 5-fold CV & 56 & 0.835 & 0.8307 [0.8258, 0.8355] & TIE \\
+{[6]}, 10 $\times$ 80/20 & 28 & 0.7747 & 0.7844 [0.7805, 0.7884] & \win \\
+{[6]}, 2013 \ra{} 2014 & 28 & 0.7470 & 0.7506 [0.7430, 0.7584] & TIE \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent At day 14 the upper bound clears the published value by only 0.0001 and the mean is 0.009 below it, so we report this result as slightly behind rather than as a match.
+
+\tcap{Table 3. PR-AUC (reported by [4] only) and calibration (reported by neither study)}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}ll >{\raggedright\arraybackslash}X lll@{}}
+\toprule
+Study and design & Day & PR-AUC, with protected [95\% CI] & [4] & Brier, ours / with & Slope, ours / with \\
+\midrule
+{[4]}, 5-fold CV & 14 & 0.7089 [0.6995, 0.7183], TIE & 0.713 & 0.205 / 0.203 & 0.99 / 0.99 \\
+{[4]}, 5-fold CV & 28 & 0.7687 [0.7586, 0.7787], TIE & 0.772 & 0.185 / 0.183 & 1.08 / 1.08 \\
+{[4]}, 5-fold CV & 42 & 0.7845 [0.7726, 0.7963], TIE & 0.791 & 0.175 / 0.173 & 1.05 / 1.04 \\
+{[4]}, 5-fold CV & 56 & 0.8108 [0.8003, 0.8214], TIE & 0.816 & 0.161 / 0.160 & 1.00 / 1.01 \\
+{[6]}, 10 $\times$ 80/20 & 28 & & & 0.185 / 0.184 & 1.04 / 1.02 \\
+{[6]}, 2013 \ra{} 2014 & 28 & & & 0.202 / 0.200 & \textbf{0.71 / 0.76} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Without protected attributes, PR-AUC at day 28 is 0.7638 [0.7537, 0.7739] against 0.760 for [4] with demographics excluded, also a TIE. The frozen tool chose the standard features and an ensemble (E1 or E2) in all 70 splits. Every mean is within 0.005 of an earlier run on the original seeds.
+
+\sect{5. Strict term-forward evaluation}
+This is the tool's own test and is kept apart from the comparison above. The tool trains on earlier terms, calibrates and selects on a later term, and is tested on a term after both. The checkpoint at week $k$ uses data up to day $7k-1$. Retraining with the frozen code reproduced the deployed models bit for bit on all four datasets, including predictions, snapshots and test metrics.
+
+\tcap{Table 4. Selected risk model on the held-out test: ROC-AUC [95\% student-cluster bootstrap] / PR-AUC / calibration slope}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Week & OULAD, test 2014J, event rate 34--47\% & KU Leuven [5], test 2020--21, 1,399 enrolments, event rate 45.5\% & SED [1], 443 held-out courses, 18,057 enrolments, event rate 1.1\% \\
+\midrule
+0 & 0.625 [0.615, 0.635] / 0.576 / 1.15 & no skill shown, base rate kept & 0.753 [0.722, 0.784] / 0.032 / 1.13 \\
+4 & 0.756 [0.746, 0.767] / 0.696 / 1.07 & 0.681 [0.651, 0.711] / 0.634 / 0.68 & 0.785 [0.749, 0.820] / 0.060 / 1.38 \\
+8 & 0.797 [0.787, 0.806] / 0.742 / 0.95 & 0.700 [0.669, 0.724] / 0.657 / 0.77 & 0.821 [0.791, 0.848] / 0.108 / 1.44 \\
+12 & 0.824 [0.814, 0.834] / 0.768 / 1.20 & 0.753 [0.724, 0.778] / 0.716 / 1.10 & 0.829 [0.797, 0.858] / 0.164 / 1.24 \\
+16 & 0.848 [0.838, 0.857] / 0.785 / 0.97 & 0.759 [0.734, 0.784] / 0.735 / 1.22 & 0.830 [0.797, 0.860] / 0.229 / 1.13 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent OULAD trains on 2013B and 2013J and calibrates on 2014B. Its event is Fail, or Withdrawn after the cut-off. KU Leuven trains on 2018--19 and calibrates on 2019--20, and its event is not passing at the first exam attempt. SED covers one semester, so whole courses are held out (60/20/20), and its event is grade F. The low PR-AUC values on SED reflect its 1.1\% event rate. These numbers are not comparable with Tables 1 to 3, which use random splits of pooled terms.
+
+\sect{6. What each change and information source contributed}
+\tcap{Table 5. ROC-AUC change at days 14 / 28 / 56 (population of [4], policy ``ours'' unless stated)}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.2cm} lll >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Change or information source & Evidence & 14 & 28 & 56 & Outcome \\
+\midrule
+Matching each study's population, cut-off day and design & earlier approximate benchmark vs replica & +0.004 & +0.001 & +0.010 & measurement only, closed the apparent day-56 gap \\
+Protected attributes, our model & fresh-seed run, with minus ours & +0.008 & +0.005 & +0.002 & benchmark only \\
+Richer weekly features & development rows & +0.0004 & +0.0026 & +0.0026 & tool candidate, not chosen \\
+Day-level click detail & development rows & +0.0004 & +0.0012 & +0.0008 & dropped \\
+Assessment detail (all submissions by the cut-off, per-kind scores) & development rows & +0.0029 & +0.0042 & +0.0045 & tested, not adopted \\
+All three combined & development rows & +0.0035 & +0.0074 & +0.0066 & not adopted \\
+One model per module instead of one pooled model & development rows & $-$0.020 & $-$0.018 & $-$0.017 & dropped \\
+Assessment detail offered to the tool's margin rule & fresh folds, seed 7 & 0.000 & 0.000 & 0.000 & never chosen, not adopted \\
+Paired-evidence feature rule & fresh folds, seed 11 & +0.0006 & +0.0079 & +0.0046 & failed the term-forward guard, not adopted \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent Under a term shift the same additions did not help. From 2013B to 2013J, assessment detail changed E1 by $-$0.005 and all new features together by $-$0.007. The paired-evidence rule, trained on 2013B, chosen on 2013J and scored on 2014B, lost 0.010 at week 4, where it chose assessment detail, made no change at weeks 8 and 12, and gained 0.006 at week 16. For the published models, demographics were worth 0.012 at day 28 in [4], and the background variables 0.024 (random split) and 0.026 (year split) in [6]. On the preprint's own protocol [3] our model scores 0.845 and 0.887 at days 28 and 56, against 0.786 and 0.832 under the protocol of [4], so that protocol adds about 0.06.
+
+\sect{7. Discussion}
+\textit{Most of the earlier gap was measurement.} Before the replica, the tool appeared 0.013 behind [4] at days 14 and 56. Matching the population, the cut-off day and the evaluation design closed most of this, and day 56 became a tie. Comparisons on OULAD need the exclusion rule and the split design stated exactly, since a row-level split alone adds about 0.06.
+
+\textit{Equal accuracy without protected attributes.} Without gender, region, deprivation, age or disability, the tool is ahead of the random-split result of [6] that uses them, and within the uncertainty of [4] at days 28 to 56. Protected attributes add little to this model, because prior study and early behaviour already carry most of the signal. The exception is day 14, when little behaviour has been observed and demographics weigh more. There the tool is slightly behind.
+
+\textit{Random splits reward gains that do not carry to the next term.} Assessment detail helped consistently within a pool of terms in three separate experiments, yet it hurt under a term shift and at week 4 of the next term. Calibration within a pool of terms also looked excellent, with slopes near 1, but fell to about 0.7 across years. A tool that predicts next term's students should be judged term-forward, with its calibrator fitted on a later term, as this tool's is.
+
+\sect{8. Limitations}
+\textit{Development test.} Every OULAD row was used during development. Fresh seeds remove the optimism of reused splits but not of reused data. A new OULAD-like release, scored once, would be the true test.
+
+\textit{Comparator figures differ in kind.} The day 14, 42 and 56 figures of [4] are cross-validation means on the authors' development data, with fold standard deviations of 0.004 to 0.008 that our rule ignores. That paper also does not list which variables ``demographics excluded'' removes. Each figure of [6] comes from a single split, so its split-to-split spread is unknown.
+
+\textit{Resolution.} The intervals are approximate, and five folds give only four degrees of freedom. The design cannot separate differences of 0.001 to 0.004, and a win against [4] would have needed a gap of about 0.01.
+
+\textit{One dataset.} The literature comparison uses OULAD only. KU Leuven and SED are external checks of the tool's own evaluation, and we found no published result for them under a matching protocol.
+
+\textit{Demographics policy.} The ``with protected'' rows are a measurement device for like-for-like comparison. The tool does not use protected attributes, and this comparison is not a reason to add them.
+
+\textit{Calibration.} Claims about calibrated probabilities depend on the calibration design. A random holdout from the training years over-states how well calibrated the model will be on the next year.
+
+\sect{9. Reproducibility}
+The code is the Python package \texttt{studentpred}. The confirmation used the following commands.
+\begin{small}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \texttt{python -m studentpred replicate -{}-only opus\_cv frontiers\_pool frontiers\_temporal -{}-pool deployed -{}-fold-seed 2026 -{}-seed-offset 2026}
+\item \texttt{python experiments/phase5\_confirm.py <run dir> PHASE5\_CONFIRM.json}
+\item \texttt{python experiments/phase5\_retrain.py PHASE5\_RETRAIN.json}
+\end{itemize}
+\end{small}
+\noindent The combined SHA-256 of the frozen files is \texttt{\small 4683eca4f24aef2cde72e31b6bad05f79265c67589d5d7032bc596ddff3ee130}. The environment was Python 3.14 with numpy 2.4.1, pandas 2.3.3, scikit-learn 1.8.0 and LightGBM 4.7.0. Every phase is recorded with its plan and results, including the two changes that were not adopted.
+
+\vspace{0.6em}
+\noindent\textbf{References}
+\begin{small}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Kassim, Azizul and Ahmad Fuaad. Student Engagement Dataset (SED). \textit{IEEE Access} 13, 23607--23617, 2025. doi:10.1109/ACCESS.2025.3531102
+\item Kuzilek, Hlosta and Zdrahal. Open University Learning Analytics dataset. \textit{Scientific Data} 4, 170171, 2017. doi:10.1038/sdata.2017.171
+\item Lê, Abel and Laforge. Preprint (``LEAP''). arXiv:2605.25794, 2026. Not used as a target.
+\item Oğul and Balcıoğlu. Early identification of at-risk students in online learning environments: a learning analytics approach using machine learning models. \textit{OPUS Journal of Society Research} 23, e1948539, 2026. doi:10.26466/opusjsr.1948539
+\item Tiukhova, Van Landuyt, Baesens and Snoeck. Open data, private learners. \textit{Scientific Data} 13, 548, 2026. doi:10.1038/s41597-026-06821-3
+\item Wu, Jia and Pham. Early warning of academic risk from the first four weeks of online learning activity and assessment performance: a leakage-controlled, demographic-data-minimizing study on the OULAD benchmark. \textit{Frontiers in Education} 11, 1917092, 2026. doi:10.3389/feduc.2026.1917092
+\item Zhu, Shi, Chen and Wang. An explainable early warning system \ldots{} time-windowing and SHAP. \textit{iJET} 21(04), 2026. Abstract only, not used as a target.
+\end{enumerate}
+\end{small}
+
+\end{document}

@@ -1,0 +1,93 @@
+﻿B week 4: deployed standard 0.7496 | new standard + assessment detail 0.7394 | diff -0.0101 (41s)
+B week 8: deployed standard 0.7916 | new standard 0.7916 | diff +0.0000 (43s)
+B week 12: deployed standard 0.8547 | new standard 0.8547 | diff +0.0000 (48s)
+B week 16: deployed standard 0.8751 | new standard + weekly patterns 0.8810 | diff +0.0059 (45s)
+A day 14 fold0: deployed standard 0.7075 | new standard 0.7075 | diff +0.0000 (62s)
+A day 14 fold1: deployed standard 0.7410 | new standard 0.7410 | diff +0.0000 (67s)
+A day 14 fold2: deployed standard 0.7272 | new standard + assessment detail + weekly patterns 0.7279 | diff +0.0007 (72s)
+A day 14 fold3: deployed standard 0.7445 | new standard 0.7445 | diff +0.0000 (76s)
+A day 14 fold4: deployed standard 0.7471 | new standard + assessment detail + weekly patterns 0.7494 | diff +0.0023 (83s)
+A day 28 fold0: deployed standard 0.7628 | new standard + assessment detail + weekly patterns 0.7734 | diff +0.0106 (91s)
+A day 28 fold1: deployed standard 0.8016 | new standard + assessment detail + weekly patterns 0.8093 | diff +0.0077 (97s)
+A day 28 fold2: deployed standard + weekly patterns 0.7918 | new standard + weekly patterns 0.7918 | diff +0.0000 (101s)
+A day 28 fold3: deployed standard 0.7850 | new standard + assessment detail + weekly patterns 0.7915 | diff +0.0065 (134s)
+A day 28 fold4: deployed standard 0.7941 | new standard + assessment detail + weekly patterns 0.8088 | diff +0.0146 (207s)
+A day 56 fold0: deployed standard 0.8386 | new standard 0.8386 | diff +0.0000 (187s)
+A day 56 fold1: deployed standard 0.8345 | new standard + assessment detail + weekly patterns 0.8449 | diff +0.0105 (115s)
+A day 56 fold2: deployed standard 0.8397 | new standard + assessment detail + weekly patterns 0.8437 | diff +0.0039 (121s)
+A day 56 fold3: deployed standard 0.8566 | new standard + assessment detail + weekly patterns 0.8685 | diff +0.0119 (129s)
+A day 56 fold4: deployed standard 0.8488 | new standard + assessment detail + weekly patterns 0.8456 | diff -0.0032 (137s)
+{
+  "fold_seed": 11,
+  "score_seed": 1100,
+  "A_fold_avg_diff": {
+    "fold0": 0.0035279845970640857,
+    "fold1": 0.006064771100038595,
+    "fold2": 0.0015397500673891933,
+    "fold3": 0.006124794768421649,
+    "fold4": 0.004576713663724104
+  },
+  "A_day_avg_diff": {
+    "14": 0.0005917636539069848,
+    "28": 0.007884045265029772,
+    "56": 0.00462459959904582
+  },
+  "A_mean_roc_auc": {
+    "deployed": {
+      "14": 0.7334448351420599,
+      "28": 0.7870735329491951,
+      "56": 0.8436144360012406
+    },
+    "new": {
+      "14": 0.7340365987959669,
+      "28": 0.794957578214225,
+      "56": 0.8482390356002865
+    }
+  },
+  "A_new_feature_sets": {
+    "standard + assessment detail + weekly patterns": 10,
+    "standard": 4,
+    "standard + weekly patterns": 1
+  },
+  "B_week_diff": {
+    "4": -0.010144597681642997,
+    "8": 0.0,
+    "12": 0.0,
+    "16": 0.005901682958065035
+  },
+  "B_new_feature_sets": {
+    "4": "standard + assessment detail",
+    "8": "standard",
+    "12": "standard",
+    "16": "standard + weekly patterns"
+  },
+  "checks": {
+    "A_gain": {
+      "value": 0.004366802839327525,
+      "threshold": 0.003,
+      "pass": true
+    },
+    "A_folds": {
+      "value": 5,
+      "threshold": 4,
+      "pass": true
+    },
+    "A_no_harm": {
+      "value": 0.0005917636539069848,
+      "threshold": -0.002,
+      "pass": true
+    },
+    "B_no_week_worse": {
+      "value": -0.010144597681642997,
+      "threshold": -0.002,
+      "pass": false
+    },
+    "B_mean_not_negative": {
+      "value": -0.0010607286808944905,
+      "threshold": 0.0,
+      "pass": false
+    }
+  },
+  "decision": "DO NOT ADOPT",
+  "seconds": 1915.9
+}

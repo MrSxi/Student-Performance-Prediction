@@ -1,0 +1,7 @@
+﻿[replica] opus_cv day 14 (cut-off 14): rows 28061 (expected 28061), ours selected ROC-AUC 0.7377 +/- 0.0076 [pool deployed]  (316s)
+[replica] opus_cv day 28 (cut-off 28): rows 27522 (expected 27522), ours selected ROC-AUC 0.7858 +/- 0.0077 [pool deployed]  (471s)
+[replica] opus_cv day 42 (cut-off 42): rows 27012 (expected 27012), ours selected ROC-AUC 0.8048 +/- 0.0116 [pool deployed]  (575s)
+[replica] opus_cv day 56 (cut-off 56): rows 26513 (expected 26513), ours selected ROC-AUC 0.8307 +/- 0.0039 [pool deployed]  (741s)
+[replica] frontiers_pool day 28 (cut-off 27): rows 27553 (expected 27553), ours selected ROC-AUC 0.7844 +/- 0.0056 [pool deployed]  (1967s)
+[replica] frontiers_temporal day 28 (cut-off 27): rows 27553 (expected 27553), ours selected ROC-AUC 0.7506 +/- 0.0011 [pool deployed]  (838s)
+[replica] done in 4908s -> C:\Users\Amirb\Desktop\University\Research\Student Prediction\Model\artifacts\benchmarks\oulad-replica-20261105T173202Z

@@ -1,0 +1,232 @@
+{
+  "decisions": {
+    "kuleuven": {
+      "mean_cal_qwk": {
+        "argmax": 0.25964156664185056,
+        "median": 0.18209489747242555,
+        "expected": 0.13397651885721273
+      },
+      "mean_cal_exact": {
+        "argmax": 0.2943355119825708,
+        "median": 0.266957153231663,
+        "expected": 0.2564270152505447
+      },
+      "rule": "argmax",
+      "keep": false
+    },
+    "oulad": {
+      "mean_cal_qwk": {
+        "argmax": 0.395883568594759,
+        "median": 0.382436060813259,
+        "expected": 0.36427875579269753
+      },
+      "mean_cal_exact": {
+        "argmax": 0.6165882318627179,
+        "median": 0.6167800921010128,
+        "expected": 0.6153103781646622
+      },
+      "rule": "argmax",
+      "keep": false
+    },
+    "sed": {
+      "mean_cal_qwk": {
+        "argmax": 0.14463475257297886,
+        "median": 0.22997378237664923,
+        "expected": 0.23135885723100175
+      },
+      "mean_cal_exact": {
+        "argmax": 0.31879179287877923,
+        "median": 0.24914556781162484,
+        "expected": 0.2130308052809053
+      },
+      "rule": "expected",
+      "keep": true
+    },
+    "synthetic": {
+      "mean_cal_qwk": {
+        "argmax": 0.7139091830468673,
+        "median": 0.7338939258982698,
+        "expected": 0.7261564043640191
+      },
+      "mean_cal_exact": {
+        "argmax": 0.4017189143672816,
+        "median": 0.3666985309008181,
+        "expected": 0.3045969441112002
+      },
+      "rule": "median",
+      "keep": true
+    }
+  },
+  "development_test": [
+    {
+      "dataset": "sed",
+      "week": 0,
+      "rule": "expected",
+      "old_model": "C1",
+      "new_model": "C1",
+      "test_qwk_old": 0.0836112637451526,
+      "test_qwk_new": 0.25198614590374835,
+      "test_qwk_diff_ci": [
+        0.15816404495294584,
+        0.17799900240645047
+      ],
+      "test_exact_old": 0.3227003378191283,
+      "test_exact_new": 0.23531040593675584,
+      "test_within1_old": 0.6145539126100681,
+      "test_within1_new": 0.5843163316165476
+    },
+    {
+      "dataset": "sed",
+      "week": 4,
+      "rule": "expected",
+      "old_model": "B1",
+      "new_model": "B1",
+      "test_qwk_old": 0.08015540125987897,
+      "test_qwk_new": 0.26967598487884026,
+      "test_qwk_diff_ci": [
+        0.182429056265769,
+        0.1971814382008376
+      ],
+      "test_exact_old": 0.31223348285983277,
+      "test_exact_new": 0.24444813645677577,
+      "test_within1_old": 0.58359638921194,
+      "test_within1_new": 0.6111203411419394
+    },
+    {
+      "dataset": "sed",
+      "week": 8,
+      "rule": "expected",
+      "old_model": "B1",
+      "new_model": "B1",
+      "test_qwk_old": 0.09264660666819835,
+      "test_qwk_new": 0.2658616188430908,
+      "test_qwk_diff_ci": [
+        0.16657285735240943,
+        0.18147559982045527
+      ],
+      "test_exact_old": 0.3136179874840782,
+      "test_exact_new": 0.2458326410810212,
+      "test_within1_old": 0.5865315390153403,
+      "test_within1_new": 0.6135016890956416
+    },
+    {
+      "dataset": "sed",
+      "week": 12,
+      "rule": "expected",
+      "old_model": "B1",
+      "new_model": "B1",
+      "test_qwk_old": 0.10437280004856808,
+      "test_qwk_new": 0.2691873856636895,
+      "test_qwk_diff_ci": [
+        0.15765807510432794,
+        0.17256046756014348
+      ],
+      "test_exact_old": 0.3116796810101346,
+      "test_exact_new": 0.24012848202912998,
+      "test_within1_old": 0.5851470343910948,
+      "test_within1_new": 0.6143323918701888
+    },
+    {
+      "dataset": "sed",
+      "week": 16,
+      "rule": "expected",
+      "old_model": "C1",
+      "new_model": "B1",
+      "test_qwk_old": 0.24679501269661974,
+      "test_qwk_new": 0.2714559869492764,
+      "test_qwk_diff_ci": [
+        0.007053622169694998,
+        0.04147336182955808
+      ],
+      "test_exact_old": 0.30913219250152296,
+      "test_exact_new": 0.22844326300049841,
+      "test_within1_old": 0.6121171844713962,
+      "test_within1_new": 0.6098465968876337
+    },
+    {
+      "dataset": "synthetic",
+      "week": 0,
+      "rule": "median",
+      "old_model": "C1",
+      "new_model": "B1",
+      "test_qwk_old": 0.4543278985771625,
+      "test_qwk_new": 0.43545640875121105,
+      "test_qwk_diff_ci": [
+        -0.04704985896035171,
+        0.01017013627263779
+      ],
+      "test_exact_old": 0.23278688524590163,
+      "test_exact_new": 0.15286885245901638,
+      "test_within1_old": 0.4840163934426229,
+      "test_within1_new": 0.43811475409836065
+    },
+    {
+      "dataset": "synthetic",
+      "week": 4,
+      "rule": "median",
+      "old_model": "B1",
+      "new_model": "B1",
+      "test_qwk_old": 0.7246815219731064,
+      "test_qwk_new": 0.7498961349372509,
+      "test_qwk_diff_ci": [
+        0.014842494106169285,
+        0.035046945811742045
+      ],
+      "test_exact_old": 0.3720296065446046,
+      "test_exact_new": 0.3202181534865602,
+      "test_within1_old": 0.6778340475262953,
+      "test_within1_new": 0.6723802103622906
+    },
+    {
+      "dataset": "synthetic",
+      "week": 8,
+      "rule": "median",
+      "old_model": "B1",
+      "new_model": "B1",
+      "test_qwk_old": 0.7626401365058958,
+      "test_qwk_new": 0.7879612475459944,
+      "test_qwk_diff_ci": [
+        0.01907355682676399,
+        0.030934613215269583
+      ],
+      "test_exact_old": 0.3961823139851967,
+      "test_exact_new": 0.3467082197117258,
+      "test_within1_old": 0.7105570705103234,
+      "test_within1_new": 0.7109466303077523
+    },
+    {
+      "dataset": "synthetic",
+      "week": 12,
+      "rule": "median",
+      "old_model": "B1",
+      "new_model": "B1",
+      "test_qwk_old": 0.8010902820868795,
+      "test_qwk_new": 0.8189049929180316,
+      "test_qwk_diff_ci": [
+        0.01243869481365813,
+        0.02284570274417285
+      ],
+      "test_exact_old": 0.44838332684067006,
+      "test_exact_new": 0.4179976626412154,
+      "test_within1_old": 0.7705492793143748,
+      "test_within1_new": 0.7845734320218154
+    },
+    {
+      "dataset": "synthetic",
+      "week": 16,
+      "rule": "median",
+      "old_model": "B1",
+      "new_model": "B1",
+      "test_qwk_old": 0.8742566988220355,
+      "test_qwk_new": 0.8806931871994528,
+      "test_qwk_diff_ci": [
+        0.0041175287062290315,
+        0.008763310792772412
+      ],
+      "test_exact_old": 0.5247370471367355,
+      "test_exact_new": 0.5414881184261784,
+      "test_within1_old": 0.8792364627970394,
+      "test_within1_new": 0.8994935722633425
+    }
+  ]
+}
